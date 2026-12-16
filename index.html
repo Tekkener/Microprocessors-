@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microprocessors &amp; Interfacing Systems — شرح ومراجعة</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mut:#5b6478;--ac:#1f6feb;--ac2:#e8f0fe;--ok:#0f7b3f;--okbg:#e7f6ec;--bd:#dfe3ec;--code:#eef1f7}
+@media (prefers-color-scheme:dark){:root{--bg:#10141c;--card:#181e29;--tx:#e6e9f0;--mut:#9aa4b8;--ac:#6aa3ff;--ac2:#1b2a45;--ok:#5fd68b;--okbg:#14301f;--bd:#2a3344;--code:#222b3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9;font-size:17px}
+header{background:linear-gradient(135deg,#1f6feb,#6d3df0);color:#fff;padding:28px 18px;text-align:center}
+header h1{margin:0 0 6px;font-size:26px}header p{margin:0;opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+nav a{color:var(--ac);background:var(--ac2);text-decoration:none;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600}
+main{max-width:920px;margin:0 auto;padding:16px}
+section.lec{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px 20px;margin:18px 0}
+h2{margin:0 0 8px;color:var(--ac);font-size:23px;border-bottom:2px solid var(--ac2);padding-bottom:6px}
+h3{margin:18px 0 4px;font-size:19px}
+p{margin:6px 0}ul{margin:6px 0;padding-inline-start:24px}li{margin:3px 0}
+code{direction:ltr;unicode-bidi:isolate;font-family:Consolas,Menlo,monospace;background:var(--code);padding:1px 6px;border-radius:5px;font-size:.92em}
+.t{direction:ltr;unicode-bidi:isolate}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:5px 9px;text-align:right}th{background:var(--ac2)}
+.key{background:var(--okbg);border-inline-start:4px solid var(--ok);padding:8px 12px;border-radius:8px;margin:10px 0}
+.warn{background:#fff4d6;color:#4a3a00;border-inline-start:4px solid #e0a800;padding:8px 12px;border-radius:8px;margin:10px 0}
+@media (prefers-color-scheme:dark){.warn{background:#3a3010;color:#ffe9a6}}
+#ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 16px;cursor:pointer}
+.q{border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:12px 0;background:var(--card)}
+.q .qt{font-weight:700}
+.q ol{list-style:none;padding:0;margin:8px 0}
+.q ol li{padding:2px 0}.q ol li b{color:var(--ac);margin-inline-end:6px}
+.ans{background:var(--okbg);border-inline-start:4px solid var(--ok);padding:7px 12px;border-radius:8px;margin-top:6px;font-size:15.5px}
+body.hide .ans{display:none}
+.qh{margin:26px 0 4px;color:var(--ac);font-size:20px}
+footer{text-align:center;color:var(--mut);padding:24px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>Microprocessors &amp; Interfacing Systems</h1>
+<p>شرح مبسط للمحاضرات 1 → 9 + أسئلة MCQ على المنهج كامل (الإجابة تحت كل سؤال)</p>
+</header>
+<nav>
+<a href="#l1">م1</a><a href="#l2">م2</a><a href="#l3">م3</a><a href="#l4">م4</a><a href="#l5">م5</a><a href="#l6">م6</a><a href="#l7">م7</a><a href="#l8">م8</a><a href="#l9">م9</a><a href="#quiz">الأسئلة</a>
+</nav>
+<main>
+
+<section class="lec" id="l1">
+<h2>المحاضرة 1: Introduction</h2>
+<h3>تاريخ المعالجات (The Microprocessor Age)</h3>
+<table>
+<tr><th>المعالج</th><th>السنة</th><th>أهم حاجة فيه</th></tr>
+<tr><td class="t">Intel 4004</td><td>—</td><td>أول microprocessor في العالم. <b>4-bit</b>، بيعنون 4096 موقع كل موقع 4 bit (اسمه <b>nibble</b>)، فيه 45 تعليمة، سرعته 50 KIPS، وزنه أقل من أونصة. اتستخدم في ألعاب بسيطة وأنظمة تحكم صغيرة. بعده 4040 (أسرع بس نفس العرض والذاكرة).</td></tr>
+<tr><td class="t">Intel 8008</td><td>1971</td><td>نسخة <b>8-bit</b> من 4004، بيعنون <b>16K byte</b>، 48 تعليمة.</td></tr>
+<tr><td class="t">Intel 8080</td><td>1973</td><td>أول معالج 8-bit "حديث". بيعنون <b>64K</b> (4 أضعاف 8008)، أسرع ~10 مرات، وتوصيله أسهل وأرخص.</td></tr>
+<tr><td class="t">Intel 8085</td><td>1977</td><td><b>آخر 8-bit general-purpose</b> من Intel. مميزاته: clock generator و system controller جواه + تردد أعلى. اتباع منه +100 مليون.</td></tr>
+<tr><td class="t">8086 / 8088</td><td>1978</td><td>معالجات <b>16-bit</b>، بتنفذ تعليمة في 400ns تقريباً، بتعنون <b>1MB</b> (1,048,576 byte = 16 ضعف 8085). أضافوا تعليمات ضرب وقسمة، وعدد التعليمات زاد من 45 (في 4004) لـ 246. اسمهم <b>CISC</b>. (80286 بيعنون 16MB، و80386/80486 هما 32-bit).</td></tr>
+<tr><td class="t">Pentium</td><td>1993</td><td>اسمه الأصلي P5/80586. بدأ بـ 60 و66 MHz وسرعة 110 MIPS. بعدين 120 و133 MHz (double-clocked)، cache بقى 16K، ذاكرة لحد <b>4GB</b>، والـ data bus بقى <b>64-bit</b>.</td></tr>
+<tr><td class="t">Pentium Pro (P6)</td><td>—</td><td>21 مليون transistor، 150/166 MHz، L1 cache = 16K (8K data + 8K instructions)، L2 cache = 256K، وفيه 3 execution engines بينفذوا لحد 3 تعليمات مع بعض.</td></tr>
+<tr><td class="t">Pentium II / III</td><td>1997 / —</td><td>PII اتجاه جديد لـ Intel. PIII أسرع وبيوصل لـ 1GHz وهو لسه من عيلة P6.</td></tr>
+<tr><td class="t">Pentium 4 / Core2</td><td>آخر 2000</td><td>P4 لحد 3.2GHz، Core2 لحد 3GHz. الحل الحالي للسرعة = <b>multiple cores</b>. الـ coprocessor بيساعد في الحسابات المعقدة أو الجرافيكس.</td></tr>
+</table>
+
+<h3>الكمبيوتر المبني على microprocessor</h3>
+<p>أي كمبيوتر (من الـ mainframe لأحدث جهاز) = <b>3 blocks</b> (Microprocessor + Memory + I/O) متوصلين بـ <b>buses</b>. الـ bus هو مجموعة أسلاك مشتركة بتنقل نفس النوع من المعلومات.</p>
+<h3>Memory map للـ PC</h3>
+<ul>
+<li><b>TPA (Transient Program Area):</b> أول <b>640KB</b>. فيها DOS والبرامج (مفهوم DOS مش Windows).</li>
+<li><b>System area:</b> <b>384KB</b> جوه الـ conventional memory، فيها ROM/flash برامج الـ I/O زي <b>BIOS</b> وبرامج الفيديو.</li>
+<li><b>XMS (Extended Memory System):</b> فوق أول 1MB. <b>مش موجودة في 8086/8088</b> (بيكون فيهم TPA + system area بس).</li>
+</ul>
+<h3>Buses جديدة</h3>
+<ul>
+<li><b>USB:</b> نقل serial على سلكين twisted pair. السرعة: USB1 = 10 Mbps، USB2 = 480 Mbps، USB3 = 480×10 Mbps.</li>
+<li><b>SATA:</b> توصيل الـ hard disk والـ optical drives. <b>PCI Express:</b> كارت الشاشة.</li>
+</ul>
+<h3>المعالج (CPU) والـ Buses</h3>
+<p>المعالج هو العنصر اللي بيتحكم في الذاكرة والـ I/O عن طريق الـ buses، وبيتحكم بتعليمات متخزنة في الذاكرة. بيعمل <b>3 مهام</b>: (1) نقل data بينه وبين الذاكرة أو الـ I/O، (2) عمليات حسابية ومنطقية بسيطة، (3) التحكم في سير البرنامج بقرارات بسيطة.</p>
+<ul>
+<li><b>Address bus:</b> بيطلب موقع من الذاكرة أو الـ I/O (في الـ I/O العنوان 16-bit).</li>
+<li><b>Data bus:</b> بينقل البيانات. العرض: 8088 = 8 bit، 8086/80286/80386SX = 16، 80386DX/80486 = 32، Pentium → Core2 = 64 bit.</li>
+<li><b>Control bus:</b> إشارات التحكم (read/write).</li>
+</ul>
+<div class="key"><b>قراءة من الذاكرة:</b> المعالج يبعت العنوان على address bus ← يبعت إشارة memory read ← الداتا ترجع على data bus. نفس الخطوات في memory write و I/O read/write.</div>
+<h3>Microprocessor (MP) vs Microcontroller (MC)</h3>
+<table>
+<tr><th></th><th>MP</th><th>MC</th></tr>
+<tr><td>الاستخدام</td><td>قلب الـ computer system (PC)</td><td>قلب الـ embedded system (غسالات، تكييف)</td></tr>
+<tr><td>الذاكرة و I/O</td><td>خارجية (متوصلة من برا)</td><td>جوه الشريحة</td></tr>
+<tr><td>الدائرة</td><td>أعقد</td><td>أبسط</td></tr>
+<tr><td>Registers</td><td>أقل (فأغلب العمليات على الذاكرة)</td><td>أكتر (البرمجة أسهل)</td></tr>
+</table>
+<p>الجزء العملي: برنامج <b>Emu8086</b>.</p>
+</section>
+
+<section class="lec" id="l2">
+<h2>المحاضرة 2: Microprocessor Architecture</h2>
+<h3>Evolution سريع</h3>
+<p>4004 → 4-bit | 8008, 8080, 8085 → 8-bit | 8086, 8088 → 16-bit | 80286 → 16-bit (بيعنون 16MB بدل 1MB) | 80386, 80486, 80586 (P5) → 32-bit | Pentium 4 و Core2 → 64-bit.</p>
+<h3>2-1 Internal Architecture — Programming Model</h3>
+<ul>
+<li>Registers <b>program visible</b>: بنستخدمها في البرمجة وبتتحدد في التعليمات. و <b>program invisible</b>: مش بنوصلها مباشرة.</li>
+<li>أسماء الأحجام: 64-bit (<code>RAX</code>) ← 32-bit (<code>EAX</code>) ← 16-bit (<code>AX</code>) ← 8-bit (<code>AH, AL</code>). الـ 16-bit في 8086-80286، والـ 32-bit في 80386-80586، والـ 64-bit في Pentium4-Core2.</li>
+</ul>
+<h3>Multipurpose registers</h3>
+<table>
+<tr><th>Register</th><th>اسمه ووظيفته</th></tr>
+<tr><td class="t">RAX/EAX/AX/AH/AL</td><td><b>Accumulator</b>: الضرب، القسمة، وبعض تعليمات الـ adjust.</td></tr>
+<tr><td class="t">RBX/BX</td><td><b>Base index</b>: بيشيل أحياناً offset address لموقع في الذاكرة.</td></tr>
+<tr><td class="t">RCX/CX</td><td><b>Count</b>: بيشيل العدّاد لتعليمات كتير (زي LOOP).</td></tr>
+<tr><td class="t">RDX/DX</td><td><b>Data</b>: جزء من ناتج الضرب أو جزء من المقسوم قبل القسمة.</td></tr>
+<tr><td class="t">RBP/BP</td><td><b>Base pointer</b>: بيشاور على موقع في الذاكرة لنقل البيانات (stack segment).</td></tr>
+<tr><td class="t">RDI/DI</td><td><b>Destination index</b>: وجهة الـ string instructions.</td></tr>
+<tr><td class="t">RSI/SI</td><td><b>Source index</b>: مصدر الـ string instructions، وبيشتغل كـ general-purpose كمان.</td></tr>
+<tr><td class="t">R8–R15</td><td>موجودة في P4 و Core2 لو الـ 64-bit extensions شغالة. بتتعامل 64/32/16/8-bit.</td></tr>
+</table>
+<p>للـ registers المرقمة (R8–R15): نضيف حرف في الآخر — <code>B</code> = byte واطي (R8B)، <code>W</code> = word واطي (R10W)، <code>D</code> = doubleword واطي (R14D). مفيش حرف للـ 64-bit كاملة. مثال: <code>MOV R11D, R8D</code>.</p>
+<h3>Special-purpose registers</h3>
+<ul>
+<li><b>RIP</b> (Instruction pointer / Program counter): بيشاور على التعليمة الجاية في الـ code segment.</li>
+<li><b>RSP</b>: Stack pointer — بيشاور على الـ stack.</li>
+<li><b>RFLAGS</b>: بيبين حالة المعالج وبيتحكم في عمله. <b>أول 5 flags (الأيمن) + overflow</b> بتتغير مع أغلب العمليات الحسابية والمنطقية. <b>الـ flags ما بتتغيرش مع data transfer أو program control.</b></li>
+</ul>
+<table>
+<tr><th>Flag</th><th>معناه</th></tr>
+<tr><td><b>C</b> (carry)</td><td>الـ carry بعد الجمع أو الـ borrow بعد الطرح، وبيدل على error conditions.</td></tr>
+<tr><td><b>P</b> (parity)</td><td>عدد الآحاد زوجي ولا فردي. <b>1 = even parity، 0 = odd parity</b>. رقم فيه تلات آحاد = odd، ورقم مفيهوش آحاد = even.</td></tr>
+<tr><td><b>A</b> (auxiliary carry)</td><td>الـ carry/borrow بين <b>bit 3 و bit 4</b> (بين الـ nibbles).</td></tr>
+<tr><td><b>Z</b> (zero)</td><td>الناتج = صفر.</td></tr>
+<tr><td><b>S</b> (sign)</td><td>إشارة الناتج (1 = سالب).</td></tr>
+<tr><td><b>T</b> (trap)</td><td>يفعّل <b>single-step</b> للـ debugging (interrupt بعد كل تعليمة).</td></tr>
+<tr><td><b>I</b> (interrupt)</td><td>بيتحكم في pin الـ INTR.</td></tr>
+<tr><td><b>D</b> (direction)</td><td>اتجاه DI/SI في الـ string: <b>D=1 ← auto-decrement، D=0 ← auto-increment</b>.</td></tr>
+<tr><td><b>O</b> (overflow)</td><td>بيحصل مع الأرقام signed لما الناتج يتعدى سعة الجهاز.</td></tr>
+</table>
+<h3>Segment registers</h3>
+<ul>
+<li>بتولّد عناوين الذاكرة مع registers تانية. في 4 أو 6 segment registers حسب المعالج، وبتشتغل مختلف في real mode عن protected mode.</li>
+<li><b>CS</b> (code): بيشيل الكود (البرامج والـ procedures) — بيحدد بداية الـ code segment. <b>DS</b> (data): أغلب بيانات البرنامج، بنوصلها بـ offset. <b>ES</b> (extra): segment بيانات إضافي (وجهة بعض التعليمات). <b>SS</b> (stack): منطقة الـ stack، نقطة الدخول بتتحدد بـ SS و SP، والـ BP كمان بيعنون بيانات في الـ stack segment. <b>FS و GS</b>: إضافيين من 80386 فما فوق، Windows بيستخدمهم داخلياً.</li>
+</ul>
+<h3>حجم الـ Address Space</h3>
+<table>
+<tr><th>Address bus</th><th>16</th><th>20</th><th>32</th><th>34</th><th>36</th><th>38</th></tr>
+<tr><th>المساحة</th><td>64KB</td><td>1MB</td><td>4GB</td><td>16GB</td><td>64GB</td><td>256GB</td></tr>
+</table>
+<h3>2-2 Real Mode Memory Addressing</h3>
+<ul>
+<li>80286 وما فوق بيشتغلوا real أو protected mode. الـ real mode بيعنون <b>أول 1MB بس</b> حتى في Pentium4/Core2 (اسمها conventional / real / DOS memory).</li>
+<li>أي عنوان = <b>segment address + offset address</b>. الـ segment بيحدد بداية أي segment حجمه 64KB، والـ offset بيختار موقع جواه.</li>
+<li>مفيش 20-bit register، فبنستخدم عنوان 16-bit (virtual) من segment + offset.</li>
+</ul>
+<div class="key"><b>Physical address = Segment × 10H + Offset</b><br>مثال: <code>1000:2000</code> → 10000H + 2000H = <b>12000H</b>. وآخر عنوان في الـ segment = البداية + FFFFH (يعني segment بيبدأ 10000H ينتهي 1FFFFH).</div>
+<ul>
+<li>الـ default combinations: CS:IP للتعليمات، DS:offset للبيانات، SS:SP أو BP للـ stack.</li>
+<li>الـ segments ممكن تتلامس أو تتداخل لو مش محتاجين 64KB. والبرنامج ممكن يبقى فيه أكتر من 4 أو 6 segments بس يوصل لـ 4 أو 6 في نفس الوقت.</li>
+<li><b>Relocation:</b> البرنامج ممكن يتنقل لأي مكان في الذاكرة من غير تغيير، بس بنغير محتوى الـ segment register (الـ offsets زي ما هي).</li>
+</ul>
+<h3>2-3 Protected Mode Memory Addressing</h3>
+<ul>
+<li>بيوصل للبيانات والبرامج جوه <b>وفوق</b> أول 1MB. ده الـ mode اللي <b>Windows</b> بيشتغل فيه. الـ offset زي ما هو، لكن الـ segment address <b>مبقاش موجود</b>؛ بدله الـ segment register بيحمل <b>selector</b> بيختار <b>descriptor</b> من <b>descriptor table</b>.</li>
+<li><b>Descriptor</b> بيوصف: موقع الـ segment، طوله، وحقوق الوصول. حجمه <b>8 byte</b>، والجدول أقصاه 64KB.</li>
+<li>في جدولين: <b>Global</b> (system descriptors — لكل البرامج) و <b>Local</b> (application descriptors — خاصة بتطبيق). الـ selector بيختار واحد من <b>8192</b> descriptor.</li>
+<li>مكونات الـ descriptor: <b>Base address</b> (بداية الـ segment)، <b>Limit</b> (آخر offset)، <b>Access rights</b> (بتتحكم في الوصول: هل الـ data segment يتكتب فيه؟ هل الـ code يتقرا؟ اتجاه نمو الـ stack). لو الـ segment عدّى الـ limit يحصل <b>general protection fault</b>.</li>
+<li><b>Selector (13-bit)</b> + <b>TI</b> (0 = global table، 1 = local table) + <b>RPL</b> (requested privilege level: 00 أعلى، 11 أقل).</li>
+<li>الـ descriptor رقم صفر = <b>null descriptor</b>: كله أصفار ومينفعش يتستخدم للوصول للذاكرة.</li>
+<li><b>Program-invisible registers:</b> كل segment register له جزء مخفي = <b>descriptor cache</b> (مش L1/L2 cache) بيتحمل فيه الـ descriptor أول ما نحط selector جديد، فالمعالج يوصل للـ segment كذا مرة من غير ما يرجع للجدول. ومعاهم <b>GDTR</b> (base+limit للـ global table) و <b>IDTR</b> (للـ interrupt descriptor table). مكان الـ local table بيتحدد من الـ global table.</li>
+</ul>
+<h3>2-5 Flat Mode Memory</h3>
+<p>نظام ذاكرة <b>من غير segmentation</b> (مفيش segment register للوصول). في الـ 64-bit: العنوان 40-bit، من <code>00 0000 0000H</code> لـ <code>FF FFFF FFFFH</code>.</p>
+</section>
+
+<section class="lec" id="l3">
+<h2>المحاضرة 3: Addressing Modes</h2>
+<h3>3-1 Data Addressing Modes (باستخدام MOV)</h3>
+<p><code>MOV dest, source</code>: الوجهة الشمال والمصدر اليمين. الـ opcode بيقول للمعالج يعمل إيه. المصدر <b>ما بيتغيرش</b> والوجهة <b>بتتغير</b> (في كل التعليمات ماعدا <b>CMP و TEST</b>).</p>
+<div class="key">لازم الـ registers يبقوا <b>نفس الحجم</b>: متخلطش 8-bit مع 16-bit ولا 16 مع 32 (assembler هيدي error).</div>
+<table>
+<tr><th>#</th><th>النوع</th><th>مثال</th><th>الفكرة</th></tr>
+<tr><td>1</td><td>Register</td><td><code>MOV BX,CX</code></td><td>الأشهر والأسهل. بينقل بين registers. أول 16 bit بس من EBX بتتغير؛ الـ 16 bit العليا بتفضل زي ما هي.</td></tr>
+<tr><td>2</td><td>Immediate</td><td><code>MOV EAX,13456H</code></td><td>الداتا (ثابتة) جاية <b>بعد الـ opcode مباشرة</b>.</td></tr>
+<tr><td>3</td><td>Direct</td><td><code>MOV AL,[1234H]</code></td><td>بين الذاكرة و AL/AX/EAX. التعليمة 3 bytes عادة.</td></tr>
+<tr><td>3.2</td><td>Displacement</td><td><code>MOV CX,[1234H]</code></td><td>زي direct بس <b>4 bytes</b> (وممكن 7 bytes في 386+ مع register و displacement 32-bit)، وتنفع مع أغلب التعليمات.</td></tr>
+<tr><td>4</td><td>Register indirect</td><td><code>MOV AX,[BX]</code></td><td>الـ offset في <b>BP, BX, DI, SI</b>.</td></tr>
+<tr><td>5</td><td>Base-plus-index</td><td><code>MOV DX,[BX+DI]</code></td><td>base (بداية array) + index (رقم العنصر).</td></tr>
+<tr><td>6</td><td>Register relative</td><td><code>MOV AX,[BX+1000H]</code></td><td>displacement + (BP/BX/DI/SI).</td></tr>
+<tr><td>7</td><td>Base relative-plus-index</td><td><code>MOV AX,[BX+SI+100H]</code></td><td>displacement + base + index. بيعنون <b>two-dimensional array</b> (file فيه records: displacement=الملف، base=الـ record، index=العنصر).</td></tr>
+<tr><td>8</td><td>Scaled-index</td><td><code>MOV AX,[EDI+2*ECX]</code></td><td><b>مميز لـ 80386–Core2</b>. register تاني بيتضرب في scale = <b>1, 2, 4, 8</b> (الـ 1x مش بيتكتب).</td></tr>
+</table>
+<h3>تفاصيل مهمة</h3>
+<ul>
+<li><b>Immediate syntax:</b> حرف <code>H</code> للـ hex. لو الـ hex بيبدأ بحرف لازم نبدأ بـ 0 (<code>0F2H</code>). الـ decimal زي ما هو (<code>MOV AL,100</code>). ASCII بين apostrophes (<code>MOV AL,'A'</code>). الـ binary بحرف <code>B</code> (<code>MOV CL,11001110B</code>).</li>
+<li><b>Direct:</b> <code>MOV AL,[1234H]</code> مع DS=1000H → العنوان الفعلي = 10000H + 1234H = <b>11234H</b>.</li>
+<li><b>Register indirect مع array:</b> نحمّل بداية الجدول في BX بـ MOV immediate، وبعدها نزوّد BX ونتعامل مع العناصر واحد واحد.</li>
+<li><b>Default segment:</b> BX, DI, SI ← <b>data segment</b>. <b>BP</b> (و EBP) ← <b>stack segment</b>. EAX, EBX, ECX, EDX, EDI, ESI ← data segment.</li>
+<li>الـ Intel assembler بيكتب <code>[BX][DI]</code> بدل <code>[BX+DI]</code>.</li>
+</ul>
+<h3>أمثلة حسابية من المحاضرة</h3>
+<ul>
+<li><code>MOV DX,[BX+DI]</code> مع DS=0100H, BX=1000H, DI=0010H → 01000H + 1000H + 0010H = <b>02010H</b>.</li>
+<li><code>MOV AX,[BX+1000H]</code> مع BX=0100H, DS=0200H → 02000H + 0100H + 1000H = <b>03100H</b>.</li>
+<li><code>MOV AX,[BX+SI+0100H]</code> مع DS=1000H, BX=0020H, SI=0010H → 10000H + 0020H + 0010H + 0100H = <b>10130H</b>.</li>
+</ul>
+<h3>3-2 Program Memory-Addressing Modes (مع JMP و CALL)</h3>
+<p>3 أشكال: <b>direct, relative, indirect</b>.</p>
+<ul>
+<li><b>Direct:</b> العنوان مخزّن مع الـ opcode (زي GOTO/GOSUB في BASIC). مثال far jump <code>JMP [10000H]</code>: تعليمة <b>5 bytes</b> (opcode <code>EA</code> + offset low/high + segment low/high) بتحمّل <b>CS=1000H و IP=0000H</b>. اسمه <b>intersegment / far jump</b> (أي مكان في أول 1MB في real mode، ولحد 4GB في protected mode). وفيه كمان <b>far CALL</b> بنفس الطريقة. غالباً بنكتب label (اسم للعنوان) بدل الرقم.</li>
+<li><b>Relative:</b> relative to the <b>IP</b>. الـ JMP هنا 1-byte opcode + displacement (1 أو 2 byte) بيتضاف على IP. مثال <code>JMP [2]</code> (<code>EB 02</code>) بيتخطى الـ 2 byte اللي بعده.</li>
+<li><b>Indirect:</b> العنوان في register: <code>JMP EAX</code> بيروح للعنوان اللي في EAX (مثلاً EAX=1234h → يروح 1234h). و<code>JMP [EAX]</code> بيروح للعنوان المخزّن <b>في الذاكرة</b> عند EAX. <code>JMP [BX]</code> بيقرا 16-bit من data segment عند offset=BX ويحطها في IP (intrasegment). مثال: DS=1000H, BX=0200H → عنوان 10200H، لو فيه 34H ثم 12H (little-endian) → IP=1234H.</li>
+</ul>
+<h3>3-3 Stack Memory-Addressing</h3>
+<p>اتشرحت بالتفصيل في المحاضرة 4 تحت.</p>
+</section>
+
+<section class="lec" id="l4">
+<h2>المحاضرة 4: Assembly Language (Part 1) — Stack + Machine Language</h2>
+<h3>3-3 Stack Memory Addressing</h3>
+<ul>
+<li>الـ stack بيحفظ بيانات مؤقتاً وبيخزن <b>return addresses</b> للـ procedures. ذاكرة <b>LIFO</b> (آخر داخل أول خارج).</li>
+<li>الإدخال بـ <b>PUSH</b> والإخراج بـ <b>POP</b>. بتتحكم فيه <b>SP/ESP</b> و <b>SS</b>. الـ stack بينمو <b>لتحت</b> (لعناوين أقل).</li>
+<li>لما تعمل push لـ word: الـ <b>high-order byte</b> في <code>SP-1</code> والـ <b>low-order</b> في <code>SP-2</code>، والـ SP بينقص <b>2</b>. POP بيعمل العكس: بيشيل الـ low ثم الـ high ويزود SP بـ <b>2</b>.</li>
+<li>الـ SP بيشاور دايماً جوه الـ stack segment. في protected mode: الـ SS بيحمل selector لـ descriptor فيه base الـ stack segment.</li>
+</ul>
+<div class="key">مثال (Fig 4-13): <code>PUSH AX</code> و AX=6AB3H و SS=0300H و SP بعد التنفيذ=07FEH ← العنوان = 03000H+07FEH = 037FEH. الـ <b>B3</b> في 037FEH والـ <b>6A</b> في 037FFH.</div>
+<h3>4-1 MOV Revisited — Machine Language</h3>
+<ul>
+<li>الـ machine language هو الـ binary الأصلي اللي المعالج بيستخدمه. التعليمة من <b>1 لـ 13 byte</b>. فيه أكتر من <b>100,000</b> variation ومفيش قائمة كاملة.</li>
+<li>الـ 80386+ بتفترض كل التعليمات <b>16-bit mode</b> لما تشتغل في <b>real mode (DOS)</b>. في الـ protected mode (Windows) الـ <b>D-bit</b> في الـ descriptor بيحدد 16 أو 32-bit.</li>
+<li>تكوين التعليمة 16-bit: <b>Opcode (1–2 byte) + MOD-REG-R/M + Displacement + Immediate</b>. الـ 32-bit بيزيد prefixes: address size و register size، و scaled-index byte.</li>
+</ul>
+<h3>Byte 1: الـ Opcode و D و W</h3>
+<ul>
+<li>أول <b>6 bits</b> = الـ opcode، وآخر 2 bits = <b>D</b> و <b>W</b>.</li>
+<li><b>D=1:</b> البيانات بتروح <b>إلى REG من R/M</b> (REG هو الوجهة). <b>D=0:</b> من REG إلى R/M (REG هو المصدر).</li>
+<li><b>W=1:</b> word أو doubleword. <b>W=0:</b> byte.</li>
+<li>الـ W موجود في أغلب التعليمات، والـ D بيظهر أساساً مع MOV وكام تعليمة.</li>
+<li>بدل opcodes منفصلين لـ <code>MOV reg,mem</code> و <code>MOV mem,reg</code> استخدموا opcode واحد + D-bit. مثال: <code>MOV [BX+SI],AX</code> → D=0، و <code>MOV AX,[BX+SI]</code> → D=1.</li>
+</ul>
+<h3>Byte 2: MOD و REG و R/M</h3>
+<table>
+<tr><th>MOD</th><th>المعنى</th></tr>
+<tr><td>00</td><td>no displacement</td></tr><tr><td>01</td><td>8-bit displacement</td></tr><tr><td>10</td><td>16-bit displacement</td></tr><tr><td>11</td><td>R/M هو register (register addressing)</td></tr>
+</table>
+<p>لو MOD = 00 أو 01 أو 10 فالـ R/M بيختار واحد من data memory-addressing modes. أمثلة: <code>MOV AL,[DI]</code> (من غير displacement)، <code>MOV AL,[DI+2]</code> (8-bit)، <code>MOV AL,[DI+1000H]</code> (16-bit).</p>
+<h3>أمثلة ترميز</h3>
+<ul>
+<li><b><code>MOV BP,SP</code> = 8BECH:</b> الـ opcode=100010 (MOV)، D=1، W=1، MOD=11، REG=101 (BP)، R/M=100 (SP).</li>
+<li><b><code>MOV DL,[DI]</code> = 8A15H</b> (<code>1000 1010 0001 0101</code>): opcode=100010، D=1، W=0 (byte)، MOD=00، REG=010 (DL)، R/M=101 ([DI]). حجمها 2 byte.</li>
+<li>لو بقت <code>MOV DL,[DI+1]</code> → MOD=01 (8-bit disp) وأول byte زي ما هو → <b>8A5501H</b> بدل 8A15H.</li>
+</ul>
+<div class="key"><b>Move to/from Segment Register:</b> ليها opcodes خاصة ومفيهاش W-bit، لأن الحجم معروف: الـ segment registers دايماً 16-bit في real mode و16-bit protected، فمفيش نسخة 8-bit (متقدرش تنقل نص CS في BL).</div>
+</section>
+
+<section class="lec" id="l5">
+<h2>المحاضرة 5: Assembly Language (Part 1) — PUSH/POP + String Instructions</h2>
+<h3>4-2 PUSH / POP</h3>
+<p>بيخزنوا ويسترجعوا بيانات من الـ LIFO stack. <b>6 صيغ:</b> register, memory, immediate, segment register, flags, all registers.</p>
+<ul>
+<li><b>Register:</b> أي register 16-bit. <b>Memory:</b> محتوى موقع 16 أو 32 bit. <b>Immediate:</b> يتعمله <b>PUSH بس ومينفعش POP</b>.</li>
+<li><b>Segment register:</b> ينفع push و pop لأي segment register. <span class="t">(السلايد كاتب ES بس في الكتاب المعروف إن POP CS هو اللي ممنوع — اتأكد من الدكتور.)</span></li>
+<li><b>Flags:</b> <code>PUSHF</code> / <code>POPF</code> (16-bit). <code>POPFD</code> بتشيل 32-bit للـ extended flag register.</li>
+<li><b>PUSH بيحول دايماً 2 bytes</b> (من 80386 وما فوق: 2 أو 4 bytes).</li>
+</ul>
+<h3>PUSHA / POPA</h3>
+<ul>
+<li><code>PUSHA</code> بتنسخ كل registers الـ 16-bit (ماعدا segment registers) بالترتيب: <b>AX, CX, DX, BX, SP, BP, SI, DI</b>. محتاجة <b>16 bytes</b> والـ SP بينقص <b>16</b> بعدها. (الـ SP هنا بيتحفظ بقيمته قبل الـ push.)</li>
+<li><code>PUSHAD</code> بتحط الـ 32-bit register set (<b>32 bytes</b>) في 80386–Core2.</li>
+<li><code>POPA</code> بتشيل 16 byte وتحطهم بالترتيب العكسي: <b>DI, SI, BP, SP, BX, DX, CX, AX</b> فكل data ترجع لنفس الـ register. و<code>POPAD</code> للـ 32-bit.</li>
+<li><b>PUSHA/POPA مبيشتغلوش في 64-bit mode</b> للـ Pentium 4.</li>
+</ul>
+<div class="key">مثال (Fig 4-15) <code>POP BX</code>: الـ stack فيه 2FH في 01006H و 39H في 01007H ← <b>BX=392FH</b> والـ SP بقى 1008H.</div>
+<h3>Initializing the Stack</h3>
+<p>لازم نحمّل <b>SS و SP</b>. كل الـ segments <b>cyclic</b> (أعلى موقع متصل بأسفل موقع). مثال (Fig 4-16): SS=1000H و SP=0000H و <code>PUSH CX</code> (CX=A037H) → الـ data بتتخزن في آخر الـ segment: العناوين 1FFFEH و 1FFFFH.</p>
+<h3>4-4 String Data Transfers</h3>
+<p>5 تعليمات: <b>LODS, STOS, MOVS, INS, OUTS</b>. كلها بتنقل byte أو word أو doubleword. لازم نفهم <b>D flag</b> و <b>DI</b> و <b>SI</b> الأول.</p>
+<ul>
+<li><b>Direction flag (D):</b> بيحدد auto-increment ولا auto-decrement لـ DI و SI. <code>CLD</code> = يصفّر D ← <b>auto-increment</b>. <code>STD</code> = يضبط D ← <b>auto-decrement</b>. بيستخدم مع الـ string instructions بس.</li>
+<li><b>DI</b> بيعنون الـ <b>extra segment</b>، و<b>SI</b> بيعنون الـ <b>data segment</b> (default). في الـ 32-bit بيستخدموا EDI و ESI (4GB).</li>
+</ul>
+<table>
+<tr><th>التعليمة</th><th>بتعمل إيه</th></tr>
+<tr><td><b>LODS</b></td><td>بتحمّل AL أو AX أو EAX من data segment عند SI. بعدها SI بيتغير بـ <b>1</b> (byte) أو <b>2</b> (word) أو <b>4</b> (doubleword) (+ أو − حسب D). مثال LODSW مع DS=1000H, SI=1000H, D=0 و[11000H]=32H و[11001H]=A0H → AX=A032H.</td></tr>
+<tr><td><b>STOS</b></td><td>بتخزن AL/AX/EAX في <b>extra segment</b> عند DI. STOSB (byte من AL)، STOSW (word من AX). وبعدها DI يزيد أو ينقص.</td></tr>
+<tr><td><b>MOVS</b></td><td>بتنقل byte/word/dword من data segment (SI) إلى extra segment (DI). <b>التعليمة الوحيدة memory-to-memory</b> في 8086–Pentium4. الوجهة لازم تكون في extra segment، والـ pointers بتتغير حسب D.</td></tr>
+<tr><td><b>INS</b></td><td>بتنقل من <b>I/O device</b> إلى extra segment عند DI. <b>عنوان الـ I/O في DX</b>. INSB (8-bit)، INSW (16-bit)، INSD (doubleword). مفيدة لإدخال block من جهاز خارجي (زي disk drive) للذاكرة.</td></tr>
+<tr><td><b>OUTS</b></td><td>بتنقل من data segment عند SI إلى I/O device عنوانه في DX.</td></tr>
+</table>
+</section>
+
+<section class="lec" id="l6">
+<h2>المحاضرة 6: Assembly Language (Part 2) — Arithmetic &amp; Logic</h2>
+<h3>5-1 الجمع والطرح والمقارنة</h3>
+<ul>
+<li><b>ADD:</b> أشكال كتير: register, immediate (للثوابت), memory-to-register, array addition. <b>ممنوع</b> الجمع memory-to-memory وممنوع مع segment registers (دول بيتحركوا أو بيتعملهم push/pop بس). بتأثر على flags: <b>sign, zero, carry, auxiliary carry, parity, overflow</b> (مش interrupt/trap).
+<br>مثال: <code>ADD BX,AX</code> يجمع AX على BX. و <code>ADD [BX],AX</code>: لو BX=1000h و AX=3 و Memory[1000h]=5 → بعد التنفيذ Memory[1000h]=8.
+<br>جمع عناصر array: <code>MOV AL,0 / MOV SI,3 / ADD AL,ARRAY[SI] / ADD AL,ARRAY[SI+2] / ADD AL,ARRAY[SI+4]</code> بتجمع العناصر 3 و5 و7. وفي 80386 بـ scaled index: <code>ADD AX,[EBX+2*ECX]</code> (الضرب في 2 لأن الـ word = 2 byte).</li>
+<li><b>INC:</b> بتزود 1 لأي register أو موقع ذاكرة <b>ماعدا segment register</b>. لازم نحدد الحجم بـ <code>BYTE PTR / WORD PTR / DWORD PTR / QWORD PTR</code> لأن الـ assembler مش عارف حجم <code>INC [DI]</code>. مثال: <code>INC BX</code> بتزود قيمة BX نفسه، و<code>INC BYTE PTR [BX]</code> بتزود القيمة اللي في الذاكرة عند العنوان BX.</li>
+<li><b>ADC (add with carry):</b> بتضيف الـ carry flag للجمع. بتستخدم لجمع أرقام أعرض من 16 أو 32 bit. مثال لجمع 32-bit على 8086: <code>ADD AX,CX</code> ثم <code>ADC BX,DX</code>.</li>
+<li><b>XADD</b> (من 80486): بتجمع المصدر على الوجهة وتخزن الناتج في الوجهة، و<b>القيمة الأصلية للوجهة بتتنسخ في المصدر</b> (من النادر إنها تغير المصدر). مثال: BL=12H و DL=02H ← بعد <code>XADD BL,DL</code>: BL=14H و DL=12H.</li>
+<li><b>SUB:</b> أشكال كتير، <b>DEC</b> بتطرح 1. <b>SBB (subtract with borrow):</b> زي SUB لكن الـ carry (borrow) بيتطرح كمان، للأرقام الأعرض من 16/32 bit. مثال: <code>SUB AX,DI</code> ثم <code>SBB BX,SI</code>. الصيغة: dest = dest − source − CF.</li>
+<li><b>CMP:</b> طرح <b>بيغير الـ flags بس</b> والوجهة ما بتتغيرش. عادة بيجي بعدها conditional jump.</li>
+</ul>
+<h3>5-2 الضرب والقسمة</h3>
+<ul>
+<li>الضرب <b>MUL</b> (unsigned) و <b>IMUL</b> (signed). الناتج دايماً <b>double-width</b>. Pentium–Core2 فيها دوائر خاصة تضرب في clock واحد تقريباً (كانت 40+ في القديم).</li>
+<li><b>8-bit:</b> المضروب فيه دايماً في <b>AL</b>، والمضروب أي 8-bit register/memory، الناتج 16-bit في <b>AX</b>. تعليمة بـ <b>operand واحد</b>. مفيش immediate multiply (غير النسخة الخاصة). أمثلة: <code>MUL CL</code>، <code>IMUL BYTE PTR [BX]</code>.</li>
+<li><b>16-bit:</b> بـ <b>AX</b>، الناتج 32-bit في <b>DX:AX</b> — <b>DX فيه أكبر 16 bit</b>. <b>32-bit:</b> بـ EAX والناتج في <b>EDX:EAX</b>. <b>64-bit:</b> الناتج 128-bit في <b>RDX:RAX</b>.</li>
+<li><b>Special immediate 16-bit multiply</b> (386+): <b>signed</b> و بـ <b>3 operands</b>: <code>IMUL CX,DX,12H</code> = CX = DX × 12H.</li>
+<li><b>DIV</b> (unsigned) و <b>IDIV</b> (signed): المقسوم دايماً double-width. مفيش immediate division. <b>8-bit:</b> المقسوم في <b>AX</b>، الخارج في <b>AL</b> والباقي في <b>AH</b> (إشارة الباقي = إشارة المقسوم). مثال: <code>MOV AL,NUMB / MOV AH,0 / DIV NUMB1</code>.</li>
+<li><b>أخطاء القسمة:</b> (1) القسمة على صفر، (2) divide overflow (رقم صغير يقسم على كبير). في الحالتين بيحصل <b>interrupt</b> وعادة بتظهر رسالة خطأ.</li>
+</ul>
+<h3>5-4 Logic Instructions</h3>
+<ul>
+<li><b>AND, OR, XOR, NOT</b> + <b>TEST</b> (AND بدون ما يغير الوجهة، بيأثر على flags بس زي CMP) + <b>NEG</b>. بتتحكم في الـ bits (set, clear, complement). أمثلة: <code>OR AL,BL</code>, <code>AND CX,DX</code>, <code>XOR CH,DL</code>.</li>
+<li><b>TEST:</b> بيتبعها <code>JZ</code> أو <code>JNZ</code>. غالباً بنختبر الوجهة مع immediate data. مثال: <code>TEST AL,1</code> ثم <code>JNZ RIGHT</code> (اختبار البت الأيمن).</li>
+<li><b>NOT</b> بتقلب كل الـ bits (عملية منطقية). <b>NEG</b> بتعمل <b>2's complement</b> (عملية حسابية، بتغير الإشارة). الاتنين ينفع مع أي addressing mode ماعدا segment registers.</li>
+<li><b>Shifts:</b> <code>SHL</code> و <code>SAL</code> (شمال، بيدخل 0 يمين)، <code>SHR</code> (logical right — بيدخل 0)، <code>SAR</code> (arithmetic right — بينسخ sign bit). SHL و SAL متطابقين، لكن SHR و SAR مختلفين. الـ logical shift للأرقام unsigned والـ arithmetic للـ signed. <b>Shift left بخانة = ×2، وshift right بخانة = ÷2</b>، وخانتين = ×4 أو ÷4. عدد الإزاحات إما immediate أو في CL.</li>
+<li><b>Rotates:</b> <code>RCL, RCR</code> (through carry) و <code>ROL, ROR</code>.</li>
+<li><b>BSF / BSR</b> (386–Pentium4 بس): بيدوروا على أول bit قيمته 1 في الـ source. لو لقى: <b>ZF يتصفّر</b> وموقع الـ bit يتحط في الوجهة. لو الرقم كله أصفار: <b>ZF=1</b>. مثال <code>BSF EBX,EAX</code> مع EAX=0000 1000b → EBX=3.</li>
+</ul>
+<div class="warn">ملحوظة: السلايد كاتب إن BSF بيمسح من الـ leftmost ناحية اليمين وBSR العكس، لكن مثاله بيبين إنه بيلاقي أول 1 من اليمين (من bit 0). الصح فعلاً: <b>BSF بيمسح من bit 0 لفوق، وBSR من أعلى bit لتحت</b>. لو الدكتور سأل نصياً، اتأكد منه.</div>
+</section>
+
+<section class="lec" id="l7">
+<h2>المحاضرة 7: Assembly Language (Part 2) — Program Control</h2>
+<h3>6-1 The Jump Group</h3>
+<ul>
+<li>الـ jump بيسمح بتخطي أجزاء أو الذهاب لأي مكان. الـ <b>conditional jump</b> بياخد قرار بناءً على flags. و <b>LOOP</b> كمان نوع من الـ jumps.</li>
+<li><b>JMP</b> له 3 أنواع:
+<table>
+<tr><th>النوع</th><th>الحجم</th><th>المدى</th><th>Opcode</th></tr>
+<tr><td><b>Short</b></td><td>2 bytes</td><td>+127 / −128 byte (من العنوان بعد الـ jump)</td><td>EB + disp</td></tr>
+<tr><td><b>Near</b></td><td>3 bytes</td><td>±32K (في 386+ مع protected mode ±2G)</td><td>E9 + disp(2 bytes)</td></tr>
+<tr><td><b>Far</b></td><td>5 bytes</td><td>أي مكان في الذاكرة (offset جديد + segment جديد)</td><td>EA + IP + CS</td></tr>
+</table></li>
+<li>Short و Near اسمهم <b>intrasegment</b> (relative). Far اسمه <b>intersegment</b>.</li>
+<li>الـ short jump <b>relative</b>: العنوان مش متخزن مع الـ opcode، بل <b>distance (displacement)</b> بعده. الـ displacement رقم signed. (مثال Fig 6-2: CS=1000H, IP=0002H, displacement 04 ← New IP = IP+4 = 0006H.)</li>
+<li>الـ jump بيستخدم <b>label</b> بيتبعه <b>colon</b> (<code>NEXT:</code>) وإلا مينفعش نقفز له. (<code>JMP NEXT</code>)</li>
+<li><b>Jump with register operand:</b> <code>JMP AX</code> بيعمل <b>indirect jump</b>: محتوى الـ register بيتنقل <b>مباشرة</b> لـ IP (مش بيتضاف). و<code>JMP EAX</code> في 386+ لأن الـ code segment ممكن يبقى 4GB.</li>
+</ul>
+<h3>Conditional Jumps</h3>
+<ul>
+<li>في 8086–80286 دايماً <b>short</b> (±127/−128). في 386+ إما short أو near (±32K).</li>
+<li>بتختبر flags: S, Z, C, P, O. لو الشرط true بيقفز للـ label، وإلا بيكمل التعليمة اللي بعدها.</li>
+<li>مصطلحات: <b>above/below</b> للأرقام <b>unsigned</b> (C و Z)، و <b>greater/less</b> للأرقام <b>signed</b> (S و O و Z).</li>
+</ul>
+<table>
+<tr><th>التعليمة</th><th>الشرط</th><th>التعليمة</th><th>الشرط</th></tr>
+<tr><td>JA</td><td>Z=0 and C=0</td><td>JG</td><td>Z=0 and S=O</td></tr>
+<tr><td>JAE / JNC</td><td>C=0</td><td>JGE</td><td>S=O</td></tr>
+<tr><td>JB / JC</td><td>C=1</td><td>JL</td><td>S≠O</td></tr>
+<tr><td>JBE</td><td>Z=1 or C=1</td><td>JLE</td><td>Z=1 or S≠O</td></tr>
+<tr><td>JE / JZ</td><td>Z=1</td><td>JO / JNO</td><td>O=1 / O=0</td></tr>
+<tr><td>JNE / JNZ</td><td>Z=0</td><td>JS / JNS</td><td>S=1 / S=0</td></tr>
+<tr><td>JP / JPE</td><td>P=1</td><td>JNP / JPO</td><td>P=0</td></tr>
+<tr><td>JCXZ</td><td>CX=0</td><td>JECXZ / JRCXZ</td><td>ECX=0 / RCX=0</td></tr>
+</table>
+<h3>LOOP</h3>
+<ul>
+<li><code>LOOP</code> = <b>DEC CX + JNZ</b>. بتنقص CX (أو ECX في 386+) ولو CX ≠ 0 بتقفز للـ label، ولو بقى 0 بتكمل.</li>
+<li><code>LOOPE</code> (loop while equal): تقفز لو CX≠0 <b>والـ equal condition موجودة</b>. <code>LOOPNE</code>: تقفز لو CX≠0 والـ not-equal موجودة. بتخرج لو الشرط اتكسر أو CX وصل 0.</li>
+</ul>
+<h3>6-2 Controlling the Flow (MASM)</h3>
+<ul>
+<li>أوامر: <code>.IF .ELSE .ELSEIF .ENDIF</code> أسهل من كتابة conditional jumps (المترجم بيحولها). عوامل المقارنة: <code>== != &gt; &gt;= &lt; &lt;= &amp; ! &amp;&amp; ||</code>.</li>
+<li><b>While:</b> <code>.WHILE ... .ENDW</code> مع <code>.BREAK</code> و <code>.CONTINUE</code> (زي C++). <b>Repeat-until:</b> <code>.REPEAT ... .UNTIL cond</code>، و<code>.UNTILCXZ</code> بيستخدم LOOP عشان يكرر بعدد CX.</li>
+</ul>
+<h3>6-3 Procedures</h3>
+<ul>
+<li>الـ procedure = مجموعة تعليمات لمهمة واحدة، بتتخزن مرة وتتستخدم كتير (subroutine/function). عيبها: وقت الـ link والرجوع.</li>
+<li>بتبدأ بـ <code>PROC</code> وتنتهي بـ <code>ENDP</code>، ويتبع PROC النوع: <b>NEAR</b> (intrasegment) أو <b>FAR</b> (intersegment). الـ far للـ procedures العامة (global) والـ near للمحلية (وأغلبها near).</li>
+<li><b>CALL</b> بتختلف عن JMP لأنها <b>بتحفظ return address على الـ stack</b>. و <b>RET</b> بتشيل العنوان من الـ stack وترجع للتعليمة بعد CALL.</li>
+<li><b>Near CALL:</b> <b>3 bytes</b>، بتعمل push لـ <b>IP</b> (عنوان التعليمة التالية) وبعدين تضيف الـ displacement على IP.</li>
+<li><b>Far CALL:</b> <b>5 bytes</b>، بتعمل push لـ <b>CS و IP</b> وبعدين تحمل IP و CS الجداد.</li>
+<li><b>RET:</b> near ← يشيل 16-bit لـ IP. far ← يشيل 32-bit لـ <b>IP و CS</b>. المعالج بيختار الصح تلقائي من الـ PROC.</li>
+</ul>
+<h3>6-4 Interrupts</h3>
+<ul>
+<li>الـ interrupt = <b>hardware-generated CALL</b> (من إشارة خارجية) أو <b>software-generated CALL</b> (من تنفيذ تعليمة أو حدث داخلي — أحياناً بيسموه exception). بتنادي <b>interrupt service procedure (ISP)</b> أو handler.</li>
+<li><b>Interrupt vector:</b> رقم <b>4 bytes</b> في أول <b>1024 byte</b> (<code>00000H–003FFH</code>) في real mode. <b>256 vector</b> مختلف. كل vector فيه <b>IP (أول 2 byte)</b> و <b>CS (آخر 2 byte)</b> لعنوان الـ ISP. في protected mode بيتبدل بـ interrupt descriptor table (descriptors بـ 8 byte).</li>
+<li>أول <b>32 vector محجوزين</b> لـ Intel (32–255 للمستخدم).</li>
+</ul>
+<table>
+<tr><th>Number</th><th>Address</th><th>Function</th></tr>
+<tr><td>0</td><td>0H–3H</td><td>Divide error</td></tr><tr><td>1</td><td>4H–7H</td><td>Single-step</td></tr><tr><td>2</td><td>8H–BH</td><td>NMI pin</td></tr><tr><td>3</td><td>CH–FH</td><td>Breakpoint</td></tr><tr><td>4</td><td>10H–13H</td><td>Interrupt on overflow</td></tr><tr><td>5</td><td>14H–17H</td><td>Bound instruction</td></tr><tr><td>6</td><td>18H–1BH</td><td>Invalid opcode</td></tr><tr><td>7</td><td>1CH–1FH</td><td>Coprocessor emulation</td></tr><tr><td>8</td><td>20H–23H</td><td>Double fault</td></tr><tr><td>0DH</td><td>34H–37H</td><td>General protection fault</td></tr><tr><td>0EH</td><td>38H–3BH</td><td>Page fault</td></tr><tr><td>20H–FF</td><td>80H–3FFH</td><td>User interrupts</td></tr>
+</table>
+<h3>تعليمات الـ interrupt</h3>
+<ul>
+<li>3 تعليمات: <b>INT, INTO, INT 3</b>. تعليمة <code>INT n</code> حجمها <b>2 bytes</b> (opcode + رقم الـ vector من 0 لـ 255).</li>
+<li>عنوان الـ vector = <b>رقم الـ interrupt × 4</b>. مثال: <code>INT 100</code> ← vector عند <b>190H–193H</b>، و<code>INT 10H</code> ← عند <b>40H</b>. في protected mode: الرقم × <b>8</b>.</li>
+<li><b>ماذا تعمل INT:</b> push الـ flags، تصفّر <b>T و I</b>، push CS، تجيب CS الجديد من الـ vector، push IP، تجيب IP الجديد، وتقفز. يعني <b>INT = PUSHF + far CALL</b>. بتستخدم لنداء system procedures (طابعات، شاشة، disk) من غير ما نعرف عناوينها.</li>
+<li><b>IRET/IRETD:</b> للرجوع من الـ ISP: بتعمل pop لـ <b>IP, CS, flags</b> (= POPF + far RET). بتسترجع I و T، فلو الـ interrupts كانت enabled قبل الـ ISP هترجع enabled. <b>IRET في real mode و IRETD في protected mode</b>.</li>
+<li><b>INT 3:</b> software interrupt خاص للـ <b>breakpoint</b>، وهي <b>1-byte</b> (والباقي 2 byte) فسهل إدراجها للـ debugging.</li>
+<li><b>INTO:</b> conditional interrupt على الـ <b>overflow flag</b>: لو O=0 مفيش حاجة، ولو O=1 بتحصل interrupt عبر <b>vector رقم 4</b>. بتتستخدم بعد جمع أو طرح signed. (JO كمان بيكتشف الـ overflow.)</li>
+<li><b>STI</b> بتضبط I=1 فتفعّل pin الـ INTR. <b>CLI</b> بتصفّر I فتعطّله.</li>
+</ul>
+</section>
+
+<section class="lec" id="l8">
+<h2>المحاضرة 8: 8086/8088 Hardware Specifications (Part 1)</h2>
+<h3>9-1 Pin-outs and Pin Functions</h3>
+<ul>
+<li>الـ <b>8086</b> معالج 16-bit بـ <b>16-bit data bus</b> (AD0–AD15). الـ <b>8088</b> معالج 16-bit بـ <b>8-bit data bus</b> (AD0–AD7). ده الفرق الرئيسي الوحيد (فـ 8086 بينقل 16-bit data بكفاءة أكتر). الاتنين <b>40-pin dual in-line package (DIP)</b>.</li>
+<li><b>الباور:</b> +5.0V بتسامح ±10%. أقصى تيار: 8086 = <b>360 mA</b>، 8088 = <b>340 mA</b>. درجة الحرارة 0°C → 82.22°C. نسخ <b>CMOS</b> (80C88 و 80C86) بتحتاج 10 mA بس وتتحمل −40°C لـ +107°C.</li>
+</ul>
+<table>
+<tr><th>الخاصية</th><th>Logic 0</th><th>Logic 1</th></tr>
+<tr><td>Input voltage</td><td>0.8V maximum</td><td>2.0V minimum</td></tr>
+<tr><td>Input current</td><td colspan="2">±10 µA maximum</td></tr>
+<tr><td>Output voltage</td><td>0.45V maximum</td><td>2.4V minimum</td></tr>
+<tr><td>Output current</td><td>2.0 mA</td><td>−400 µA</td></tr>
+</table>
+<ul>
+<li>الـ logic 1 متوافق مع معظم العائلات. الـ logic 0 الأقصى في العائلات القياسية 0.4V لكن في 8086/8088 هو <b>0.45V</b>، فـ <b>noise immunity</b> قلّت من 400mV (0.8−0.4) إلى <b>350mV</b> (0.8−0.45). ده بيعمل مشاكل مع الأسلاك الطويلة أو الأحمال الكتير. <b>أقصى عدد loads (fan-out) = 10</b> على أي output pin من غير buffering.</li>
+</ul>
+<h3>وظائف الـ Pins</h3>
+<table>
+<tr><th>Pin</th><th>وظيفته</th></tr>
+<tr><td class="t">AD7–AD0</td><td>في 8088: أقل 8 bits من address/data bus (<b>multiplexed</b>). بيشيلوا address لما <b>ALE=1</b> و data لما <b>ALE=0</b>. بيروحوا high-impedance أثناء hold acknowledge.</td></tr>
+<tr><td class="t">AD15–AD8</td><td>في 8086: الجزء العالي من multiplexed bus — address A15–A8 لما ALE=1، و data D15–D8 لما ALE=0.</td></tr>
+<tr><td class="t">A19/S6 – A16/S3</td><td>Address/status multiplexed: بيدوا A19–A16 + status S6–S3. <b>S6 دايماً 0</b>، <b>S5 = حالة IF flag</b>، <b>S4 و S3 = أنهي segment بيتوصل في الـ bus cycle الحالية</b>.</td></tr>
+<tr><td class="t">RD (active low)</td><td>لما = 0 الـ data bus جاهز يستقبل data من الذاكرة أو I/O. بيروح high-impedance في hold acknowledge.</td></tr>
+<tr><td class="t">READY</td><td>بيدخل <b>wait states</b>: لو = 0 المعالج يدخل wait states ويفضل idle، ولو = 1 مفيش تأثير.</td></tr>
+<tr><td class="t">INTR</td><td>بيطلب hardware interrupt. لو <b>IF=1</b> والـ INTR high، المعالج يدخل interrupt acknowledge cycle بعد انتهاء التعليمة الحالية.</td></tr>
+<tr><td class="t">NMI</td><td>Non-maskable interrupt: زي INTR لكن <b>مش بيفحص IF</b>.</td></tr>
+<tr><td class="t">RESET</td><td>لو بقى <b>high لأربع clock periods على الأقل</b> بيعمل reset. بعدها بينفذ من العنوان <b>FFFF0H</b> وبيعطل الـ interrupts بمسح IF.</td></tr>
+<tr><td class="t">CLK</td><td>إشارة التوقيت الأساسية. لازم <b>duty cycle = 33%</b> (high ثلث الدورة، low ثلثين).</td></tr>
+<tr><td class="t">VCC / GND</td><td>+5V ±10% / الأرضي (فيه pinين GND لازم الاتنين يتوصلوا).</td></tr>
+<tr><td class="t">M/IO (8086) أو IO/M (8088)</td><td>بيحدد إن الـ address bus فيه عنوان <b>ذاكرة</b> ولا <b>I/O port</b>.</td></tr>
+<tr><td class="t">WR (active low)</td><td>بيدل إن المعالج <b>بيخرّج</b> data لذاكرة/I/O (الـ data bus فيه data صالحة وقت WR=0).</td></tr>
+<tr><td class="t">INTA</td><td><b>Interrupt acknowledge</b> — رد على INTR، وبيستخدم لوضع رقم الـ interrupt vector على data bus.</td></tr>
+<tr><td class="t">ALE</td><td><b>Address latch enable</b>: بيبين إن الـ address/data bus فيه <b>عنوان</b> (ذاكرة أو I/O port).</td></tr>
+<tr><td class="t">DT/R</td><td>Data transmit/receive: <b>DT/R=1 يرسل</b>، و <b>DT/R=0 يستقبل</b>.</td></tr>
+<tr><td class="t">S2, S1, S0</td><td>Status bits لنوع الـ bus cycle (بيتفكوا بـ 8288 bus controller).</td></tr>
+</table>
+<table>
+<tr><th>S2 S1 S0</th><th>000</th><th>001</th><th>010</th><th>011</th><th>100</th><th>101</th><th>110</th><th>111</th></tr>
+<tr><th>الوظيفة</th><td>Interrupt ack</td><td>I/O read</td><td>I/O write</td><td>Halt</td><td>Opcode fetch</td><td>Memory read</td><td>Memory write</td><td>Passive</td></tr>
+</table>
+<h3>9-2 Clock Generator (8284A)</h3>
+<ul>
+<li>الـ <b>8284A</b> دائرة متكاملة <b>18-pin</b> مصممة لـ 8086/8088. من غيرها كنا محتاجين دوائر كتير لتوليد الـ CLK. بتعمل: <b>clock generation</b> و <b>RESET &amp; READY synchronization</b>.</li>
+</ul>
+<h3>9-3 Bus Buffering and Latching</h3>
+<ul>
+<li>قبل توصيل 8086/8088 بذاكرة أو I/O لازم نعمل <b>demultiplexing</b> للـ buses. الـ address/data bus بيتشارك (multiplexed) <b>لتقليل عدد الـ pins</b>. الذاكرة والـ I/O محتاجين العنوان يفضل ثابت طول الـ read/write cycle، ولو فضل multiplexed العنوان هيتغير والـ data هتتقرا/تتكتب في أماكن غلط.</li>
+<li>الحل: <b>latches</b> (زي <b>74LS373</b>) بتتحكم فيها <b>ALE</b>. لما ALE ترجع 0 الـ latches بتفتكر العنوان. النتيجة: address bus منفصل <b>A19–A0</b> (يعني 1MB) و data bus منفصل (متوافق مع أي جهاز 8-bit).</li>
+<li>الأنظمة لازم تتعمل لها <b>buffering</b> لو فيه أكتر من <b>10 unit loads</b> على أي pin. الـ buffers بتزود تيار الإخراج لقيادة أحمال أكتر، لكن بتضيف <b>timing delay</b>.</li>
+<li>الـ <b>fully buffered 8086</b> محتاج: <b>74LS244 واحد</b>، <b>74LS245 اتنين</b>، <b>74LS373 تلاتة</b>. الـ 8086 محتاج buffer زيادة عن 8088 بسبب الـ 8 data bus lines الإضافية D15–D8.</li>
+</ul>
+</section>
+
+<section class="lec" id="l9">
+<h2>المحاضرة 9: 8086/8088 Hardware Specifications (Part 2)</h2>
+<h3>9-4 Bus Timing</h3>
+<ul>
+<li>لازم نفهم الـ bus timing قبل ما نختار ذاكرة أو I/O.</li>
+<li><b>Write:</b> يخرّج العنوان على address bus ← يخرّج data على data bus ← يصدّر <b>WR</b> ← ويضبط <b>M/IO</b> (للذاكرة: IO/M=0 في 8088 و M/IO=1 في 8086).</li>
+<li><b>Read:</b> يخرّج العنوان ← يصدّر <b>RD</b> ← يستقبل data من data bus.</li>
+<li><b>Bus cycle</b> = <b>4 clock periods (T states)</b> (المعالجات الأحدث لحد 2 فقط). لو الـ clock = 5 MHz فالـ bus cycle = <b>800 ns</b> (الـ T = 200ns).</li>
+</ul>
+<table>
+<tr><th>State</th><th>بيحصل إيه</th></tr>
+<tr><td><b>T1</b></td><td>العنوان بيخرج على address bus و address/data connections (مع ALE)، وإشارات التحكم (ذاكرة ولا I/O).</td></tr>
+<tr><td><b>T2</b></td><td>بيصدر <b>RD أو WR</b> و <b>DEN</b>، وفي الـ write الـ data بتظهر على الـ data bus. وبيتم <b>sample لـ READY في آخر T2</b>.</td></tr>
+<tr><td><b>T3</b> (أو <b>Tw</b>)</td><td>لو READY كانت low في آخر T2 → T3 بتبقى <b>wait state (Tw)</b> إضافية. في الـ read الـ data بتتاخد (sampled) <b>في آخر T3</b>.</td></tr>
+<tr><td><b>T4</b></td><td>كل إشارات الـ bus بتتعطل استعداداً للـ cycle الجاية.</td></tr>
+</table>
+<h3>حساب Memory Access Time</h3>
+<div class="key">Access time = (3 clocks) − T<sub>CLAV</sub> − T<sub>DVCL</sub><br>عند 5 MHz: 600ns − 110ns (وقت ظهور العنوان بعد بداية T1) − 30ns (data setup time) = <b>460 ns</b></div>
+<ul>
+<li>فأي ذاكرة موصولة بـ 8086/8088 على 5MHz لازم تقدر توصّل الـ data في أقل من <b>460ns</b>. ولازم هامش 30–40ns بسبب الـ decoders والـ buffers، فالذاكرة مينفعش تبقى أبطأ من حوالي <b>420ns</b>.</li>
+<li><b>Write timing:</b> (8086 تقريباً نفس 8088) الـ RD strobe بيتبدل بـ <b>WR</b>، والـ data bus فيها data للذاكرة، و<b>DT/R بيفضل 1</b> طول الـ bus cycle.</li>
+</ul>
+<h3>9-5 READY and the Wait State</h3>
+<ul>
+<li>الـ <b>READY</b> بيعمل wait states للذاكرة والـ I/O البطيئة. الـ <b>wait state (Tw)</b> = clock period إضافية بين <b>T2 و T3</b>. مثال: مع wait state واحدة الـ access time بتتحول من 460ns لـ <b>660ns</b> (بإضافة 200ns عند 5MHz).</li>
+<li>الـ READY بيتـ sample في <b>آخر T2</b> ولو لزم <b>في منتصف Tw</b>. وليه متطلبات setup و hold صارمة، فبيتزامن عن طريق دايرة جوه الـ <b>8284A</b> (<b>RDY</b> هو input الـ 8284A الـ synchronized).</li>
+<li>لو READY = 0 في آخر T2: بتتحط Tw بين T2 و T3، وبعدين يتـ sample READY في منتصف Tw ليحدد التالية Tw ولا T3.</li>
+<li>دائرة Fig 9-17: <b>shift register 8-bit (74LS164)</b> بتزحزح logic 0 لواحدة أو أكتر من الـ clock periods لـ RDY1 في الـ 8284A، بتدي من <b>0 لـ 7 wait states</b> حسب الـ strapping. ومفعّلة فقط للأجهزة اللي محتاجة wait (لما selection signal = 0).</li>
+</ul>
+<h3>9-6 Minimum vs Maximum Mode</h3>
+<table>
+<tr><th></th><th>Minimum mode</th><th>Maximum mode</th></tr>
+<tr><td>اختيار الـ mode (pin <code>MN/MX</code>)</td><td>توصيله بـ <b>+5V</b></td><td><b>أرضي (ground)</b></td></tr>
+<tr><td>إشارات التحكم</td><td>كلها بيولدها المعالج نفسه (أرخص طريقة)، شبه 8085A</td><td>بعضها بيتولد <b>خارجياً</b> بواسطة <b>8288 bus controller</b></td></tr>
+<tr><td>الاستخدام</td><td>أنظمة بسيطة</td><td>لما فيه <b>coprocessor</b> خارجي زي <b>8087</b> (اتشال من 80286)</td></tr>
+</table>
+<ul>
+<li>في maximum mode مفيش pins كفاية للتحكم في الـ bus فبيستبدلوا بعضها بـ pins وخصائص جديدة، والـ 8288 بيعمل الإشارات المحذوفة.</li>
+<li><b>أرجل الـ 8288:</b> <b>S2, S1, S0</b> (status inputs متوصلين بـ status outputs للمعالج، بيتفكوا لتوليد الـ timing)، <b>CLK</b> (لازم يتوصل بـ CLK output للـ 8284A)، <b>ALE</b> (لفك الـ multiplexing)، <b>DEN</b> (بيتحكم في buffers الـ data bus ثنائية الاتجاه)، <b>DT/R</b> (اتجاه الـ buffers)، <b>AEN</b> (يفعّل memory control signals)، <b>CEN</b> (يفعّل command output pins)، <b>IOB</b> (يختار I/O bus mode أو system bus mode).</li>
+</ul>
+<p>الملخص: نفس المحاضرة بتمهد لـ <b>Memory Interface</b> (Memory Devices و Address Decoding) في المحاضرة الجاية.</p>
+</section>
+
+<section id="quiz">
+<h2 style="color:var(--ac)">أسئلة MCQ على المنهج كامل</h2>
+<div id="ctrl">
+<button id="tg">إخفاء الإجابات (اختبر نفسك)</button>
+<span id="cnt" style="color:var(--mut)"></span>
+</div>
+<div id="qs"></div>
+</section>
+</main>
+<footer>اتعمل من سلايدات المحاضرات 1–9 • مذاكرة موفقة 🙌</footer>
+
+<script>
+var Q=[];var cur=null;
+function L(t){cur={t:t,q:[]};Q.push(cur)}
+function q(t,o,a,e){cur.q.push({t:t,o:o,a:a,e:e})}
+
+L("المحاضرة 1: Introduction");
+q("أول microprocessor في العالم هو:",["Intel 8008","Intel 4004","Intel 8080","Intel 8086"],1,"الـ 4004 معالج 4-bit بيعمل 50 KIPS وفيه 45 تعليمة.");
+q("الـ Intel 4004 كان بيعنون:",["16K byte","64K byte","4096 موقع عرض كل موقع 4 bit","1M byte"],2,"الموقع اللي عرضه 4 bit اسمه nibble.");
+q("موقع الذاكرة اللي عرضه 4 bit بيتسمى:",["byte","nibble","word","KIP"],1,"nibble = 4 bits.");
+q("الـ Intel 8008 (1971) كان بيعنون ذاكرة حجمها:",["4K byte","16K byte","64K byte","1M byte"],1,"8008 نسخة 8-bit من 4004 بـ 16K و 48 تعليمة.");
+q("إيه اللي ميّز الـ 8080 عن الـ 8008؟",["بيعنون 1MB","16-bit data bus","بيعنون 64K (4 أضعاف) وأسرع حوالي 10 مرات وتوصيله أسهل","فيه clock generator جواه"],2,"8080 أول معالج 8-bit حديث.");
+q("آخر معالج 8-bit general-purpose من Intel هو:",["8080","8008","4040","8085"],3,"8085 فيه clock generator و system controller جواه، واتباع منه +100 مليون.");
+q("الـ 8086 و 8088 بيعنونوا ذاكرة حجمها:",["64K byte","256K byte","1M byte","16M byte"],2,"1M byte = 1,048,576 byte (16 ضعف 8085).");
+q("المعالجات اللي مجموعة تعليماتها كبيرة ومعقدة (زي 8086) بتتسمى:",["RISC","CISC","DSP","MCU"],1,"CISC = Complex Instruction Set Computer.");
+q("الـ Pentium (1993) كان عرض الـ data bus فيه:",["8 bit","16 bit","32 bit","64 bit"],3,"وكان بيعنون لحد 4GB.");
+q("الـ Pentium Pro فيه L2 cache حجمه:",["16K","64K","256K","1M"],2,"و L1 = 16K (8K data + 8K instructions).");
+q("الـ TPA (Transient Program Area) حجمها:",["384K","640K","1M","4G"],1,"فيها DOS والبرامج، ومفهوم DOS مش Windows.");
+q("الـ System area (فيها BIOS وبرامج الفيديو) حجمها:",["640K","64K","384K","1M"],2,"384K جوه أول 1MB.");
+q("الـ XMS (Extended Memory System) موجودة:",["تحت أول 640K","فوق أول 1MB وما بتكونش موجودة في 8086/8088","جوه الـ BIOS","في كل المعالجات"],1,"XMS بتعتمد على نوع المعالج.");
+q("عرض الـ data bus في الـ 8088:",["8 bit","16 bit","32 bit","64 bit"],0,"الـ 8086 و 80286 بـ 16، و80386DX/80486 بـ 32، و Pentium–Core2 بـ 64.");
+q("الـ buses الأساسية التلاتة في أي نظام:",["Memory, I/O, Clock","Data, Power, Reset","Address, Data, Control","Serial, Parallel, USB"],2,"Address و Data و Control.");
+q("سرعة الـ USB3 حسب المحاضرة:",["10 Mbps","480 Mbps","480×10 Mbps","1 Mbps"],2,"USB1 = 10 Mbps، USB2 = 480 Mbps.");
+q("الـ PCI Express بيستخدم في:",["الـ hard disk","كارت الشاشة (video card)","الماوس","الطابعة"],1,"أما الـ SATA فللـ hard disk والـ optical drives.");
+q("الـ microcontroller بالنسبة للـ microprocessor:",["الذاكرة والـ I/O جواه على نفس الشريحة","محتاج ذاكرة خارجية","عدد registers أقل","الدائرة أعقد"],0,"عشان كده دائرته أبسط ويستخدم في الـ embedded (غسالة، تكييف).");
+q("ترتيب قراءة المعالج من الذاكرة:",["data على data bus ثم address","address على address bus ← إشارة memory read ← الداتا على data bus","إشارة read بس","address على data bus"],1,"نفس الخطوات في باقي عمليات memory write و I/O.");
+
+L("المحاضرة 2: Architecture");
+q("الـ accumulator اللي بيتستخدم في الضرب والقسمة:",["RBX","RAX","RCX","RDX"],1,"RAX/EAX/AX.");
+q("الـ register اللي بيشيل العدّاد (count) لتعليمات زي LOOP:",["BX","DX","CX","SI"],2,"CX = Count.");
+q("الـ BX (base index) بيشيل أحياناً:",["نتيجة الضرب","offset address لموقع في الذاكرة","الـ flags","عدّاد"],1,"");
+q("الـ DI بيستخدم في:",["عنونة destination للـ string instructions","الـ stack","العداد","الـ flags"],0,"و SI هو source index.");
+q("في 64-bit mode، الـ <code>R10W</code> معناها:",["أقل byte","أقل word (16-bit)","أقل doubleword","الـ register كله"],1,"B = byte، W = word، D = doubleword.");
+q("الـ flags بتتغير مع:",["data transfer","program control","أغلب العمليات الحسابية والمنطقية","كل التعليمات"],2,"الـ flags ما بتتغيرش مع data transfer أو program control.");
+q("الـ trap flag (T) بيستخدم لـ:",["single-step للـ debugging","مسح الـ carry","منع الـ interrupts","اتجاه الـ string"],0,"بيعمل interrupt بعد كل تعليمة.");
+q("لو D flag = 1:",["DI/SI بيزيدوا تلقائي","DI/SI بينقصوا تلقائي","الـ carry = 1","الـ interrupts شغالة"],1,"D=0 ← auto-increment.");
+q("رقم فيه تلات bits قيمتها 1، الـ parity بتاعه:",["even","odd","zero","carry"],1,"عدد الآحاد فردي = odd parity (P=0).");
+q("الـ auxiliary carry بيمسك الـ carry بين البتات:",["0 و 1","3 و 4","7 و 8","15 و 16"],1,"بين الـ lower و upper nibble.");
+q("الـ FS و GS segment registers موجودين في:",["8086 فقط","80286 فقط","80386 وما فوق","كل المعالجات"],2,"");
+q("الـ real mode بيعنون من الذاكرة:",["64KB","1MB","16MB","4GB"],1,"حتى لو المعالج Pentium4/Core2.");
+q("العنوان الفعلي لـ <code>1000:2000</code> هو:",["3000H","12000H","10200H","20010H"],1,"1000H×10H + 2000H = 12000H.");
+q("لو segment بيبدأ من 10000H فآخره:",["1FFFFH","1000FH","11000H","20000H"],0,"البداية + FFFFH (64KB).");
+q("address bus عرضه 20 bit بيعنون:",["64KB","1MB","4GB","16MB"],1,"16 bit = 64KB، 32 bit = 4GB.");
+q("ميزة الـ relocation في segment+offset:",["لازم نعدل كل الـ offsets","بس نغير محتوى الـ segment register","بتزود السرعة","بتمنع الـ interrupts"],1,"البرنامج بيتنقل لأي مكان من غير تغيير.");
+q("في الـ protected mode، الـ segment register بيحمل:",["عنوان الـ segment مباشرة","selector بيختار descriptor","offset","flags"],1,"الـ segment address مبقاش موجود مباشرة.");
+q("الـ selector بيختار واحد من كام descriptor؟",["256","1024","8192","65536"],2,"من جدولين: global و local.");
+q("حجم الـ descriptor:",["2 byte","4 byte","8 byte","16 byte"],2,"وأقصى حجم للجدول 64K byte.");
+q("لو TI = 0 في الـ selector يبقى الـ descriptor من:",["local descriptor table","global descriptor table","interrupt table","null table"],1,"TI=1 ← local.");
+q("الـ descriptor رقم صفر اسمه:",["global descriptor","null descriptor ولازم يبقى كله أصفار","system descriptor","code descriptor"],1,"مينفعش يتستخدم للوصول للذاكرة.");
+q("الـ program-invisible descriptor cache هدفه:",["زيادة الـ L2","الوصول لنفس الـ segment كذا مرة من غير الرجوع للـ descriptor table","تخزين البيانات","منع الـ interrupts"],1,"ومش هو نفس الـ L1/L2 cache.");
+q("الـ GDTR بيحتوي على:",["base address و limit للـ global descriptor table","عنوان الـ stack","الـ flags","الـ IP"],0,"و IDTR للـ interrupt descriptor table.");
+q("الـ Flat mode memory معناه:",["مفيش segmentation","فيه 4 segments","64KB فقط","real mode"],0,"بدون segment registers، والعنوان في 64-bit mode 40-bit.");
+
+L("المحاضرة 3: Addressing Modes");
+q("في <code>MOV AX,BX</code> الوجهة (destination) هي:",["BX","AX","الاتنين","مفيش"],1,"الوجهة الشمال والمصدر اليمين، والمصدر ما بيتغيرش.");
+q("أي تعليمات مش بتغير الـ destination؟",["ADD و SUB","MOV و XCHG","CMP و TEST","AND و OR"],2,"بتغير الـ flags بس.");
+q("<code>MOV AL,BX</code> بيطلع:",["يشتغل عادي","error لأن الأحجام مختلفة","ينقل نص BX","يمسح BX"],1,"لازم الـ registers يبقوا نفس الحجم.");
+q("<code>MOV BX,CX</code> بيأثر على:",["أول 16 bit من EBX بس","كل EBX","ECX","EAX"],0,"الـ 16 bit العليا من EBX ما بتتغيرش.");
+q("الـ hex <code>F2</code> بنكتبه في assembly كـ:",["F2H","0F2H","$F2","2FH"],1,"لو الـ hex بيبدأ بحرف نبدأ بصفر.");
+q("<code>MOV AL,'A'</code> هو مثال على:",["register addressing","immediate (ASCII)","direct","indirect"],1,"الـ ASCII بين apostrophes.");
+q("الـ binary data بنحط في آخرها حرف:",["H","D","B","Y دايماً"],2,"<code>MOV CL,11001110B</code>.");
+q("<code>MOV AL,[1234H]</code> تعليمة direct addressing حجمها عادة:",["2 bytes","3 bytes","4 bytes","7 bytes"],1,"الـ displacement addressing تبقى 4 bytes.");
+q("لو DS=1000H فـ <code>MOV AL,[1234H]</code> بتقرا من العنوان:",["1234H","11234H","2234H","10123H"],1,"1000H×10H + 1234H.");
+q("الـ registers اللي ينفع تحمل offset في register indirect:",["AX, CX","BP, BX, DI, SI","SP, IP","CS, DS"],1,"");
+q("الـ segment الافتراضي لما BP هو اللي بيعنون الذاكرة:",["data segment","stack segment","code segment","extra segment"],1,"BX و DI و SI ← data segment.");
+q("<code>MOV DX,[BX+DI]</code> مع DS=0100H, BX=1000H, DI=0010H بتقرا من:",["01010H","02010H","01000H","1010H"],1,"01000H + 1000H + 0010H = 02010H.");
+q("الـ Intel assembler بيكتب <code>[BX+DI]</code> كـ:",["[BX][DI]","BX:DI","(BX,DI)","BX&DI"],0,"");
+q("<code>MOV AX,[BX+1000H]</code> مع BX=0100H و DS=0200H بتقرا من:",["01100H","03100H","02100H","1100H"],1,"02000H + 0100H + 1000H.");
+q("الـ base relative-plus-index بيستخدم عادة لـ:",["الـ stack","two-dimensional array (file فيه records)","immediate data","الـ interrupts"],1,"displacement=الملف، base=الـ record، index=العنصر.");
+q("الـ scaled-index addressing:",["موجود في كل المعالجات","مميز لـ 80386–Core2 و scale = 1,2,4,8","بيستخدم segment registers","بيستخدم immediate بس"],1,"مثال <code>MOV AX,[EDI+2*ECX]</code>.");
+q("الـ far jump <code>JMP [10000H]</code> (direct) تعليمة حجمها وبتحمّل:",["3 bytes — IP فقط","5 bytes — CS=1000H و IP=0000H","2 bytes","7 bytes"],1,"opcode EA + offset (2) + segment (2).");
+q("الـ relative program addressing معناه relative to:",["CS","SS","الـ instruction pointer IP","DS"],2,"الـ displacement بيتضاف على IP.");
+q("<code>JMP [BX]</code> مع DS=1000H و BX=0200H والذاكرة عند 10200H فيها 34H ثم 12H:",["IP=3412H","IP=1234H","IP=0200H","IP=10200H"],1,"little-endian: 34H في العنوان الأقل.");
+q("<code>JMP EAX</code> مع EAX=1234h:",["يقفز للعنوان 1234h","يقفز للعنوان المخزّن في الذاكرة عند 1234h","يزود EAX","يقفز لـ EAX×4"],0,"أما <code>JMP [EAX]</code> فيقفز للعنوان المخزّن في الذاكرة.");
+
+L("المحاضرة 4: Stack + Machine Language");
+q("الـ stack عبارة عن ذاكرة:",["FIFO","LIFO","Random","Read only"],1,"آخر داخل أول خارج.");
+q("الـ stack بيتحكم فيه:",["CS و IP","SS و SP","DS و SI","ES و DI"],1,"و ESP في 32-bit.");
+q("لما نعمل push لـ word، الـ high-order byte بيتخزن في:",["SP","SP-1","SP-2","SP+1"],1,"والـ low-order في SP-2.");
+q("بعد PUSH لـ word، الـ SP:",["يزيد 2","ينقص 2","يزيد 1","ما يتغيرش"],1,"الـ stack بينمو لتحت. POP بيزود SP بـ 2.");
+q("بعد <code>PUSH AX</code> (AX=6AB3H) و SS=0300H و SP=07FEH، الـ byte B3 موجود في:",["037FFH","037FEH","037FDH","07FEH"],1,"03000H + 07FEH = 037FEH، و 6AH في 037FFH.");
+q("في protected mode، الـ SS register بيحمل:",["base address مباشرة","selector لـ descriptor فيه base الـ stack segment","flags","IP"],1,"");
+q("تعليمات الـ machine language بتتراوح من:",["1 لـ 4 bytes","1 لـ 13 bytes","2 لـ 8 bytes","1 byte بس"],1,"وفيه أكتر من 100,000 variation.");
+q("الـ 80386 وما فوق في real mode (DOS) بتفترض التعليمات:",["32-bit mode","16-bit mode","64-bit mode","8-bit mode"],1,"في protected mode الـ D-bit في الـ descriptor بيحدد 16 أو 32.");
+q("في byte 1 من التعليمة، الـ opcode هو أول:",["4 bits","5 bits","6 bits","8 bits"],2,"والـ 2 bits الباقيين D و W.");
+q("لو D = 1:",["البيانات من REG إلى R/M","البيانات من R/M إلى REG (REG هو الوجهة)","immediate","الحجم word"],1,"D=0 ← من REG إلى R/M.");
+q("لو W = 0:",["word","doubleword","byte","segment"],2,"W=1 ← word أو doubleword.");
+q("لو MOD = 11:",["no displacement","8-bit displacement","16-bit displacement","R/M هو register"],3,"00 ← no disp، 01 ← 8-bit، 10 ← 16-bit.");
+q("<code>MOV AL,[DI+2]</code> بتستخدم MOD =",["00","01","10","11"],1,"+2 جوه 8-bit فـ MOD = 01.");
+q("<code>MOV BP,SP</code> ترميزها hex:",["8A15H","8BECH","8A5501H","89ECH"],1,"opcode=100010 و D=1 و W=1 و MOD=11 و REG=101 (BP) و R/M=100 (SP).");
+q("<code>MOV DL,[DI]</code> ترميزها 8A15H وفيها:",["D=0 و W=1","D=1 و W=0 و MOD=00","D=1 و W=1 و MOD=11","D=0 و W=0"],1,"REG=010 (DL) و R/M=101 ([DI]).");
+q("لو بقت <code>MOV DL,[DI+1]</code> فالتعليمة هتبقى:",["8A15H","8A5501H","8A1501H","8B1501H"],1,"MOD بقى 01 وزاد byte الـ displacement.");
+q("ليه تعليمات الـ segment register ملهاش W-bit؟",["علشان 8-bit دايماً","علشان الحجم معروف: 16-bit دايماً","علشان محتاجة 32-bit","مفيش سبب"],1,"مفيش نسخة 8-bit.");
+q("ليه بنستخدم D-bit في الـ MOV؟",["علشان opcode واحد لـ <code>MOV reg,mem</code> و <code>MOV mem,reg</code>","علشان نحدد الحجم","علشان نحدد الـ segment","علشان نحط immediate"],0,"بدل opcodes منفصلة.");
+
+L("المحاضرة 5: PUSH/POP + String");
+q("الـ immediate addressing مع PUSH/POP:",["push و pop مسموحين","push بس","pop بس","ممنوعين"],1,"ممنوع POP لـ immediate.");
+q("PUSH دايماً بينقل:",["byte","2 bytes (و 2 أو 4 في 386+)","8 bytes","16 bytes"],1,"");
+q("ترتيب PUSHA:",["DI, SI, BP, SP, BX, DX, CX, AX","AX, CX, DX, BX, SP, BP, SI, DI","AX, BX, CX, DX, SI, DI, BP, SP","CS, DS, ES, SS, ..."],1,"AX أول ما يتعمله push و DI آخر واحد.");
+q("PUSHA بتحتاج كام byte في الـ stack؟",["8","16","32","64"],1,"و SP بينقص 16. أما PUSHAD فبتحتاج 32.");
+q("PUSHA/POPA:",["بتشتغل في 64-bit mode","مبتشتغلش في 64-bit mode للـ Pentium 4","بتحفظ segment registers","بتحفظ flags بس"],1,"و PUSHA مش بتحفظ segment registers.");
+q("ترتيب POPA:",["AX أول واحد","DI أول واحد وآخرهم AX (عكس PUSHA)","نفس ترتيب PUSHA","عشوائي"],1,"فنفس الـ data ترجع لنفس الـ register.");
+q("التعليمة اللي بتحفظ الـ flags في الـ stack:",["PUSHA","PUSHF","STI","INT"],1,"POPF بتشيلها. و POPFD لـ 32-bit.");
+q("في Fig 4-15 (POP BX): 01006H=2FH و 01007H=39H فبعد التنفيذ:",["BX=2F39H","BX=392FH","BX=3939H","BX=1008H"],1,"low byte من العنوان الأقل. و SP بقى 1008H.");
+q("لما SS=1000H و SP=0000H وعملنا <code>PUSH CX</code>:",["error","البيانات تتخزن في 1FFFEH–1FFFFH (cyclic)","في 10000H","في 0FFFEH"],1,"كل الـ segments cyclic في طبيعتها.");
+q("تعليمات الـ string الخمسة:",["PUSH, POP, MOV, ADD, SUB","LODS, STOS, MOVS, INS, OUTS","JMP, CALL, RET, INT, IRET","AND, OR, XOR, NOT, NEG"],1,"");
+q("<code>CLD</code> بتختار:",["auto-decrement","auto-increment","مفيش تأثير","interrupt enable"],1,"STD ← auto-decrement.");
+q("الـ DI في string instructions بيعنون:",["data segment","extra segment","stack segment","code segment"],1,"أما SI فبيعنون data segment (default).");
+q("<code>LODSW</code> بعدها SI بيتغير بـ:",["1","2","4","8"],1,"byte ← 1، word ← 2، doubleword ← 4 (± حسب D).");
+q("<code>LODSW</code> مع DS=1000H, SI=1000H, D=0 والذاكرة 11000H=32H و 11001H=A0H:",["AX=32A0H","AX=A032H","AX=A000H","AX=3200H"],1,"low byte من العنوان الأقل.");
+q("<code>STOSB</code> بتخزن:",["AL في ES:[DI]","AX في DS:[SI]","BL في stack","CX في ES:[SI]"],0,"و STOSW بتخزن AX.");
+q("التعليمة الوحيدة memory-to-memory في 8086–Pentium4:",["MOV","MOVS","LODS","XCHG"],1,"من DS:[SI] إلى ES:[DI].");
+q("عنوان الـ I/O في INS و OUTS بيكون في:",["AX","BX","DX","CX"],2,"INS ← من I/O إلى ES:[DI]، OUTS ← من DS:[SI] إلى I/O.");
+q("<code>INSW</code> بتنقل:",["byte من I/O","word 16-bit من I/O للذاكرة","word من الذاكرة لـ I/O","doubleword"],1,"INSB = byte، INSD = doubleword.");
+
+L("المحاضرة 6: Arithmetic & Logic");
+q("إيه الممنوع في ADD؟",["register-to-register","memory-to-memory وجمع segment registers","immediate","memory-to-register"],1,"");
+q("<code>ADD [BX],AX</code> مع BX=1000h, AX=0003h, Memory[1000h]=0005h بعدها Memory[1000h] =",["0003h","0005h","0008h","1003h"],2,"5+3 = 8.");
+q("ADC بتضيف:",["الـ zero flag","الـ carry flag","الـ sign flag","الـ parity"],1,"بتستخدم لجمع أرقام أعرض من 16 أو 32 bit.");
+q("INC لازم نحدد معاها الحجم (BYTE PTR) لما نستخدم:",["register","memory عن طريق pointer زي [DI]","immediate","segment register"],1,"الـ assembler مش عارف حجم <code>INC [DI]</code>. و INC مش بتنفع مع segment registers.");
+q("<code>INC BYTE PTR [BX]</code> بتزود:",["BX نفسه","القيمة المخزّنة في الذاكرة عند العنوان BX","SI","DS"],1,"أما <code>INC BX</code> فبتزود قيمة BX.");
+q("<code>XADD BL,DL</code> مع BL=12H و DL=02H بعدها:",["BL=14H و DL=12H","BL=12H و DL=14H","BL=14H و DL=02H","BL=10H و DL=12H"],0,"XADD بتحط الجمع في الوجهة والقيمة الأصلية للوجهة في المصدر.");
+q("SBB بتطرح:",["المصدر فقط","المصدر + الـ carry (borrow)","الـ carry فقط","صفر"],1,"dest = dest − source − CF.");
+q("تعليمة CMP:",["بتخزن الفرق في الوجهة","بتغير الـ flags فقط","بتجمع","بتضرب"],1,"عادة بيتبعها conditional jump.");
+q("في الضرب 8-bit المضروب بيكون دايماً في:",["AX","AL","BL","DL"],1,"والناتج 16-bit في AX.");
+q("الضرب 16-bit: الناتج 32-bit في:",["AX فقط","DX:AX (DX فيه أكبر 16 bit)","EAX","BX:AX"],1,"المضروب في AX.");
+q("الضرب 32-bit في 80386+ ناتجه في:",["EAX فقط","EDX:EAX","RDX:RAX","EBX:EAX"],1,"و 64-bit ناتجه 128-bit في RDX:RAX.");
+q("<code>IMUL CX,DX,12H</code> معناها:",["CX = DX × 12H (signed)","DX = CX × 12H","CX = CX + DX","AX = CX × DX"],0,"special immediate multiply: 3 operands و signed.");
+q("في القسمة 8-bit المقسوم في:",["AL","AX","DX","BL"],1,"الخارج في AL والباقي في AH.");
+q("القسمة على صفر أو الـ divide overflow بينتج عنها:",["carry فقط","interrupt (divide error)","wait state","reset"],1,"عادة بتظهر رسالة خطأ.");
+q("إيه الصح؟",["فيه immediate division","مفيش immediate division في أي معالج","DIV بتأثر على الـ segment","DIV بدون AX"],1,"مفيش تعليمة قسمة بـ immediate.");
+q("الفرق بين TEST و AND:",["TEST بتغير الوجهة","AND بتغير الوجهة و TEST لا (flags بس)","مفيش فرق","TEST للجمع"],1,"TEST عادة يتبعها JZ أو JNZ.");
+q("NEG بتعمل:",["قلب الـ bits (1's complement)","2's complement (عملية حسابية)","shift","rotate"],1,"NOT هي اللي بتقلب الـ bits (عملية منطقية).");
+q("<code>SHR AX,2</code> بتعمل:",["ضرب ×4","قسمة ÷4 (unsigned)","قسمة ÷2","rotate"],1,"كل خانة right = ÷2.");
+q("الفرق بين SAR و SHR:",["مفيش","SAR بتنسخ sign bit و SHR بتدخل 0","SAR بتدخل 0","SHR للـ signed"],1,"SHL و SAL متطابقين.");
+q("<code>BSF EBX,EAX</code> مع EAX = 0000 1000b بتخلي EBX =",["8","3","0","4"],1,"موقع أول bit قيمته 1 = bit رقم 3.");
+q("لو EAX كله أصفار في BSF/BSR:",["ZF=0","ZF=1","CF=1","SF=1"],1,"ولو لقى 1، ZF يتصفّر.");
+q("ممكن نستخدم أي register في الضرب 8-bit كمضروب مباشرة من غير AL؟",["أيوه","لا، AL ثابت","فقط في 64-bit","فقط مع IMUL"],1,"التعليمة فيها operand واحد، والتاني دايماً AL.");
+
+L("المحاضرة 7: Program Control");
+q("الـ short jump:",["1 byte ± 127","2 bytes ويقفز +127 / −128","3 bytes ±32K","5 bytes"],1,"opcode EB + displacement.");
+q("الـ near jump:",["2 bytes","3 bytes ويقفز ±32K","5 bytes","7 bytes"],1,"opcode E9 + displacement 16-bit.");
+q("الـ far jump:",["3 bytes","5 bytes ويقفز لأي مكان (IP و CS جداد)","2 bytes","4 bytes"],1,"opcode EA. وهي intersegment.");
+q("الـ short و near jumps بيتسموا:",["intersegment","intrasegment (relative)","absolute","indirect"],1,"الـ far بس هو intersegment.");
+q("الـ label في JMP لازم يتبعه:",["semicolon","colon","comma","period"],1,"<code>NEXT:</code>.");
+q("<code>JMP AX</code> بتعمل:",["تضيف AX على IP","تنقل محتوى AX مباشرة لـ IP (indirect jump)","تقفز لـ [AX]","تزود AX"],1,"الـ indirect jump ما بيضيفش على IP.");
+q("الـ conditional jumps في 8086–80286:",["دايماً short (±127/−128)","near فقط","far","كلها"],0,"من 80386 ممكن short أو near.");
+q("<code>JA</code> (jump if above) شرطها:",["Z=0 and C=0","C=1","Z=1","S≠O"],0,"above/below للـ unsigned.");
+q("<code>JG</code> (jump if greater) شرطها:",["Z=0 and C=0","Z=0 and S=O","C=0","O=1"],1,"greater/less للـ signed.");
+q("<code>JC</code> بتقفز لو:",["Z=1","C=1","S=1","O=1"],1,"و JNC لو C=0.");
+q("<code>JCXZ</code> بتقفز لو:",["CX=0","CX≠0","CF=1","ZF=1"],0,"");
+q("LOOP بتعمل:",["INC CX + JZ","DEC CX + JNZ","DEC DX + JZ","CMP CX + JMP"],1,"بتقفز لو CX≠0.");
+q("<code>LOOPE</code> بتقفز لو:",["CX=0","CX≠0 والـ equal condition موجودة","ZF=0 فقط","CX≠0 فقط"],1,"LOOPNE لو not equal.");
+q("الـ <code>.IF .ELSE .ENDIF</code> و <code>.WHILE .ENDW</code> و <code>.REPEAT .UNTIL</code> هي:",["تعليمات hardware","أوامر للـ assembler (MASM) بتتحول لـ conditional jumps","interrupts","segments"],1,"أسهل من كتابة conditional jumps.");
+q("الـ procedure بتبدأ بـ ... وتنتهي بـ ...",["BEGIN / END","PROC / ENDP","SUB / ENDSUB","START / STOP"],1,"بعد PROC بنكتب NEAR أو FAR.");
+q("الـ procedures العامة (global) المفروض تتكتب:",["near","far","short","relative"],1,"أما المحلية فنكتبها near (وأغلبها near).");
+q("CALL بتختلف عن JMP في إنها:",["أسرع","بتحفظ return address على الـ stack","ما بتغيرش IP","للـ far بس"],1,"و RET بترجّع العنوان ده.");
+q("الـ near CALL حجمها وبتعمل push لـ:",["3 bytes و IP","5 bytes و CS:IP","2 bytes و flags","1 byte و CS"],0,"بتحفظ عنوان التعليمة اللي بعدها وبتضيف الـ displacement.");
+q("الـ far CALL حجمها وبتعمل push لـ:",["3 bytes و IP","5 bytes و CS و IP","5 bytes و flags فقط","2 bytes و IP"],1,"و far RET بتشيل IP و CS.");
+q("الـ interrupt vector حجمه:",["2 bytes","4 bytes (IP + CS)","8 bytes","16 bytes"],1,"أول 2 byte = IP وآخر 2 byte = CS.");
+q("عدد الـ interrupt vectors:",["32","128","256","1024"],2,"وجدول الـ vectors حجمه 1024 byte (00000H–003FFH).");
+q("أول كام vector محجوزين لـ Intel؟",["8","16","32","64"],2,"32–255 للمستخدم.");
+q("الـ interrupt رقم 0 هو:",["breakpoint","divide error","NMI","single-step"],1,"1 = single-step، 2 = NMI، 3 = breakpoint، 4 = overflow.");
+q("<code>INT 100</code> الـ vector بتاعها عند العنوان:",["190H–193H","64H–67H","100H–103H","400H"],0,"100 × 4 = 400 decimal = 190H.");
+q("<code>INT 10H</code> الـ vector بتاعها عند:",["10H","40H","100H","04H"],1,"10H × 4 = 40H.");
+q("في protected mode عنوان الـ interrupt descriptor = رقم الـ interrupt ×",["2","4","8","16"],2,"كل descriptor حجمه 8 bytes.");
+q("تعليمة <code>INT n</code> حجمها:",["1 byte","2 bytes","3 bytes","4 bytes"],1,"opcode + رقم الـ vector. أما INT 3 فـ 1 byte.");
+q("INT بتعمل:",["near CALL","PUSHF ثم far CALL (وبتصفّر T و I)","JMP","RET"],1,"بتحفظ flags و CS و IP.");
+q("IRET بتعمل pop لـ:",["IP فقط","IP و CS و flags","CS فقط","flags فقط"],1,"زي POPF + far RET. و IRETD في protected mode.");
+q("INT 3 بتستخدم لـ:",["divide error","breakpoint للـ debugging (1 byte)","overflow","reset"],1,"");
+q("INTO بتعمل interrupt لو:",["O=1 عن طريق vector رقم 4","C=1","Z=1","S=1"],0,"لو O=0 مفيش عملية.");
+q("STI و CLI:",["بتضبط/تصفّر الـ I flag وتفعّل/تعطّل pin الـ INTR","بتضبط الـ carry","بتتحكم في الـ stack","للـ string"],0,"STI تفعّل INTR و CLI تعطّلها.");
+
+L("المحاضرة 8: Hardware Specs (Part 1)");
+q("الفرق الرئيسي بين 8086 و 8088:",["الـ address bus","عرض الـ data bus (16 في 8086 و 8 في 8088)","سرعة الـ clock","الـ instruction set"],1,"الاتنين معالجات 16-bit في 40-pin DIP.");
+q("الـ supply voltage للـ 8086/8088:",["+3.3V","+5V ±10%","+12V","±5V"],1,"");
+q("أقصى تيار في 8086:",["10 mA","340 mA","360 mA","1 A"],2,"والـ 8088 = 340 mA، والـ CMOS تحتاج 10 mA فقط.");
+q("نسخ CMOS (80C86/80C88) مميزة بـ:",["10 mA فقط","1 A","3.3V","بدون clock"],0,"وتتحمل −40°C لـ +107°C.");
+q("أقصى logic 0 للـ output في 8086/8088:",["0.4V","0.45V","0.8V","2.4V"],1,"والعائلات القياسية 0.4V.");
+q("الـ noise immunity في 8086/8088:",["400 mV","350 mV","800 mV","0 mV"],1,"0.8V − 0.45V.");
+q("أقصى عدد loads على output pin من غير buffering:",["2","5","10","20"],2,"لو زاد عن كده لازم buffering.");
+q("لو الـ RESET بقت high لـ 4 clock periods، المعالج:",["يوقف","يعمل reset وينفذ من FFFF0H ويصفّر IF","يدخل hold","يعمل interrupt"],1,"");
+q("الـ duty cycle المطلوب لـ CLK:",["50%","33%","25%","75%"],1,"high ثلث الدورة و low ثلثين.");
+q("الـ ALE (Address Latch Enable) بتبين إن:",["الـ bus فيه data","الـ AD bus فيه عنوان","الـ reset شغال","الـ interrupt"],1,"عشان نفك الـ multiplexing.");
+q("DT/R = 1 معناها:",["المعالج بيستقبل data","المعالج بيرسل data","wait state","reset"],1,"DT/R=0 ← يستقبل.");
+q("الـ bit S6 في الـ status bits:",["دايماً 1","دايماً 0","IF flag","segment"],1,"S5 = IF، و S4,S3 = أنهي segment في الـ bus cycle.");
+q("S2,S1,S0 = 101 معناها:",["I/O read","Memory read","Opcode fetch","Memory write"],1,"100 ← opcode fetch، 110 ← memory write.");
+q("الـ READY = 0 معناها:",["المعالج يدخل wait states","المعالج يعمل reset","interrupt","hold"],0,"READY=1 ← مفيش تأثير.");
+q("الـ NMI مختلفة عن INTR في إنها:",["بتفحص IF","مش بتفحص IF flag","بطيئة","للـ output"],1,"NMI = non-maskable.");
+q("الـ INTA هي:",["إشارة interrupt acknowledge كرد على INTR","interrupt request","reset","status"],0,"بتحط رقم الـ vector على الـ data bus.");
+q("الـ 8284A هي:",["دائرة 40-pin للـ memory","دائرة 18-pin clock generator + RESET/READY synchronization","bus controller","buffer"],1,"");
+q("الـ demultiplexing لازم لأن:",["الـ address/data bus مشترك والعنوان لازم يفضل ثابت طول الـ cycle","الـ clock بطيء","الـ power","الـ interrupts"],0,"وبنستخدم latches (74LS373) و ALE.");
+q("الـ latch (زي 74LS373) بتتحكم فيه:",["WR","ALE","RESET","READY"],1,"لما ALE ترجع 0 الـ latch بتفتكر العنوان وبتدينا A19–A0.");
+q("لازم نعمل buffering لو فيه أكتر من:",["2 loads","5 loads","10 unit loads","50 loads"],2,"وده بيضيف timing delay.");
+q("الـ fully buffered 8086 محتاج:",["244×3 و 245×1 و 373×2","244×1 و 245×2 و 373×3","244×2 و 245×3 و 373×1","373×6"],1,"الـ 8086 محتاج buffer زيادة عن 8088 بسبب D15–D8.");
+
+L("المحاضرة 9: Hardware Specs (Part 2)");
+q("الـ bus cycle في 8086/8088 بتاخد:",["2 clock periods","4 clock periods (T1–T4)","8 clock periods","1 clock period"],1,"في المعالجات الأحدث لحد 2.");
+q("لو الـ clock = 5 MHz فالـ bus cycle =",["200 ns","400 ns","800 ns","1.6 µs"],2,"4 × 200 ns.");
+q("في T1 بيحصل:",["القراءة من الذاكرة","العنوان بيخرج على الـ bus مع ALE","RD/WR","reset"],1,"وكمان control signals (ذاكرة ولا I/O).");
+q("إشارة RD أو WR بتتولد في:",["T1","T2","T3","T4"],1,"مع DEN.");
+q("الـ READY بيتـ sample في:",["أول T1","آخر T2 (ولو لزم منتصف Tw)","T4","آخر T4"],1,"");
+q("الـ data في الـ read cycle بتتاخد (sampled) في:",["آخر T1","آخر T2","آخر T3","T4"],2,"وفي T4 الإشارات بتتعطل.");
+q("الـ wait state (Tw) بتتحط بين:",["T1 و T2","T2 و T3","T3 و T4","T4 و T1"],1,"لو READY=0 في آخر T2.");
+q("حساب الـ memory access time عند 5MHz:",["600 − 110 − 30 = 460 ns","800 ns","200 ns","600 + 110 = 710 ns"],0,"3 clocks − T_CLAV − T_DVCL.");
+q("مع wait state واحدة (5MHz) الـ access time بيبقى:",["460 ns","660 ns","860 ns","200 ns"],1,"460 + 200.");
+q("الذاكرة المناسبة لـ 8086/8088 على 5MHz لازم تكون أسرع من حوالي:",["1 µs","420–460 ns","800 ns","2 µs"],1,"ومع هامش 30–40ns يكون حوالي 420ns.");
+q("في الـ write cycle، DT/R:",["بيبقى 0","بيفضل 1 طول الـ cycle","بيتغير","مش موجود"],1,"والـ RD بتتبدل بـ WR.");
+q("الـ 74LS164 shift register في Fig 9-17 بيستخدم لـ:",["latch للعنوان","توليد من 0 لـ 7 wait states","buffer","clock"],1,"بيشيفت logic 0 لـ RDY1 في الـ 8284A.");
+q("الـ minimum mode بنختاره بتوصيل MN/MX بـ:",["ground","+5V","clock","READY"],1,"والـ maximum mode بالـ ground.");
+q("الـ minimum mode بيتميز بـ:",["إن المعالج نفسه بيولّد كل control signals الذاكرة والـ I/O","محتاج 8288","محتاج coprocessor","بدون clock"],0,"أرخص طريقة وشبه الـ 8085A.");
+q("الـ maximum mode بيستخدم عندما:",["نظام بسيط","فيه coprocessor خارجي زي 8087","نستخدم CMOS","نقلل الباور"],1,"وبيحتاج 8288 bus controller.");
+q("الـ 8288 bus controller بيولّد:",["الـ clock","الإشارات اللي اتشالت من 8086/8088 في maximum mode","الـ reset","الـ RDY"],1,"زي ALE و DEN و DT/R.");
+q("الـ maximum mode اتشال من:",["80186","80286","80386","Pentium"],1,"");
+q("في الـ 8288، الـ pin اللي بيتحكم في buffers الـ data bus ثنائية الاتجاه:",["ALE","DEN","CLK","AEN"],1,"أما DT/R فبيحدد اتجاهها.");
+q("الـ IOB في 8288 بيختار:",["I/O bus mode أو system bus mode","الـ clock","الـ reset","الـ wait states"],0,"CEN بيفعّل command outputs و AEN بيفعّل memory control signals.");
+q("الـ S2,S1,S0 المتوصلة بـ 8288 بتتفك علشان:",["تولّد timing signals","تعمل reset","تغذي الباور","تحسب البارتي"],0,"وCLK الـ 8288 لازم يتوصل بـ CLK من 8284A.");
+
+/* render */
+var qs=document.getElementById("qs"),n=0,out="";
+Q.forEach(function(g){
+ out+='<h3 class="qh">'+g.t+' <small style="color:var(--mut)">('+g.q.length+' سؤال)</small></h3>';
+ g.q.forEach(function(x){
+  n++;
+  out+='<div class="q"><div class="qt">'+n+'. '+x.t+'</div><ol>';
+  x.o.forEach(function(o,i){out+='<li><b>'+"ABCD"[i]+')</b> '+o+'</li>'});
+  out+='</ol><div class="ans"><b>✅ الإجابة: '+"ABCD"[x.a]+') </b>'+x.o[x.a]+(x.e?' — '+x.e:'')+'</div></div>';
+ });
+});
+qs.innerHTML=out;
+document.getElementById("cnt").textContent="إجمالي الأسئلة: "+n;
+var tg=document.getElementById("tg");
+tg.onclick=function(){
+ document.body.classList.toggle("hide");
+ tg.textContent=document.body.classList.contains("hide")?"إظهار الإجابات":"إخفاء الإجابات (اختبر نفسك)";
+};
+document.getElementById("qs").addEventListener("click",function(e){
+ var c=e.target.closest(".q");
+ if(c&&document.body.classList.contains("hide")){var a=c.querySelector(".ans");a.style.display=a.style.display==="block"?"":"block";}
+});
+</script>
+</body>
+</html>
